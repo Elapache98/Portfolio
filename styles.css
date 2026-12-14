@@ -14601,3 +14601,36 @@ html {
   }
 }
 
+/* ID portrait: slight zoom, crop just below the shoulders */
+.photo-row img.photo-id {
+  width: 248px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lightbox-cover img[src*="ID.png"] {
+  width: calc(min(360px, 42vh) * 248 / 200) !important;
+  height: min(360px, 42vh) !important;
+  max-width: calc(min(360px, 42vh) * 248 / 200) !important;
+  max-height: min(360px, 42vh) !important;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (max-width: 768px) {
+  .photo-row img.photo-id {
+    width: 310px;
+    height: 250px;
+    object-position: center top;
+  }
+
+  .lightbox-cover img[src*="ID.png"] {
+    width: min(236px, 68vw) !important;
+    height: calc(min(236px, 68vw) * 200 / 248) !important;
+    max-width: min(236px, 68vw) !important;
+    max-height: calc(min(236px, 68vw) * 200 / 248) !important;
+    object-position: center top;
+  }
+}
+
