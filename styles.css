@@ -14619,9 +14619,14 @@ html {
 }
 
 @media (max-width: 768px) {
+  .photo-row img {
+    width: auto;
+    height: 200px;
+  }
+
   .photo-row img.photo-id {
-    width: 310px;
-    height: 250px;
+    width: 248px;
+    height: 200px;
     object-position: center top;
   }
 
