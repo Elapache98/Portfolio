@@ -46,7 +46,7 @@ class ImageOptimizer {
 
   preloadCriticalImages() {
     // Dynamic preload system - only preload images that exist on current page
-    const criticalImages = ['coverimage.png', 'taskforce.png', 'Feature Intro Thumbnail.png', 'Notionme.png'];
+    const criticalImages = ['coverimage.webp', 'taskforce.webp', 'Feature Intro Thumbnail.webp', 'Notionme.webp'];
     
     const imagesOnPage = Array.from(document.querySelectorAll('img')).map(img => {
       const src = img.src || img.getAttribute('src') || '';

@@ -553,7 +553,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // Skip preloaded images (they should load immediately)
       // Dynamic preload system - only preload images that exist on current page
   function preloadCriticalImages() {
-    const criticalImages = ['Feature Intro Thumbnail.png', 'taskforce.png', 'coverimage.png', 'Notionme.png', 'Preview.png'];
+    const criticalImages = ['Feature Intro Thumbnail.webp', 'taskforce.webp', 'coverimage.webp', 'Notionme.webp', 'Preview.webp'];
     const imagesOnPage = Array.from(document.querySelectorAll('img')).map(img => {
       // Extract filename from src (handle both relative and absolute paths)
       const src = img.src || img.getAttribute('src') || '';
@@ -588,7 +588,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Run preload logic
   preloadCriticalImages();
   
-  const preloadedImages = ['Feature Intro Thumbnail.png', 'taskforce.png', 'coverimage.png', 'Notionme.png', 'Preview.png'];
+  const preloadedImages = ['Feature Intro Thumbnail.webp', 'taskforce.webp', 'coverimage.webp', 'Notionme.webp', 'Preview.webp'];
       if (preloadedImages.some(preloadedImg => img.src.includes(preloadedImg))) {
         img.classList.add('loaded');
         return;
@@ -833,7 +833,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function optimizeGifs() {
-    const gifs = document.querySelectorAll('img[src$=".gif"], img[src*=".gif"]');
+    const gifs = document.querySelectorAll('.gif-container img, img.gif-interactive, img[data-gif-src]');
     
     // Check if we're on mobile - if so, skip GIF optimizations entirely for work.html
     const isMobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -1161,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // If GIF goes out of view and is currently playing (detected by comparing src)
         if (!entry.isIntersecting && staticSrc) {
           // Check if currently showing the GIF (not the static preview)
-          const isCurrentlyPlayingGif = gif.src.includes(gifSrc) || gif.src.endsWith('.gif');
+          const isCurrentlyPlayingGif = Boolean(gifSrc) && gif.src.includes(gifSrc);
           
           if (isCurrentlyPlayingGif) {
             // Return to preview image
@@ -1353,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <path d="M8.55811 11.25C8.14389 11.25 7.80811 11.5858 7.80811 12C7.80811 12.4142 8.14389 12.75 8.55811 12.75H15.4418C15.856 12.75 16.1918 12.4142 16.1918 12C16.1918 11.5858 15.856 11.25 15.4418 11.25H8.55811Z" fill="#947b57"/>
           </svg>
         </button>
-        <img class="summary-kicker" src="Notionme.png" alt="Adé Obayomi">
+        <img class="summary-kicker" src="Notionme.webp" alt="Adé Obayomi">
         <div class="summary-body"></div>
       </div>
     `;
