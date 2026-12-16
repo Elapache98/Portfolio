@@ -563,10 +563,10 @@ img[loading="lazy"].loaded {
 }
 
 /* Preloaded images should appear immediately */
-img[src="Feature Intro Thumbnail.png"],
-img[src="taskforce.png"],
-img[src="coverimage.png"],
-img[src="Notionme.png"],
+img[src="Feature Intro Thumbnail.webp"],
+img[src="taskforce.webp"],
+img[src="coverimage.webp"],
+img[src="Notionme.webp"],
 img.preloaded {
   opacity: 1 !important;
   transition: none !important;
@@ -1464,7 +1464,7 @@ img {
   transition: opacity 0.6s ease, filter 0.6s ease;
 }
 
-img[src="coverimage.png"] {
+img[src="coverimage.webp"] {
   width: auto;
   height: auto;
   max-width: 100%;
@@ -1480,8 +1480,11 @@ img.loaded {
 }
 
 /* GIF Styling - natural height for individual proportions */
-img[src$=".gif"], 
-img[src*=".gif"] {
+img[src*="Daily Brief Cover.webp"],
+img[src*="Next Read.webp"],
+img[src*="xplore.webp"],
+img[src*="conversion.webp"],
+img[src*="easter egg.webp"] {
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -2883,8 +2886,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -2925,8 +2931,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -4601,8 +4610,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -4643,8 +4655,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -6317,8 +6332,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -6359,8 +6377,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -8033,8 +8054,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -8075,8 +8099,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -9749,8 +9776,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -9791,8 +9821,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -11465,8 +11498,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -11507,8 +11543,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -13181,8 +13220,11 @@ html {
 }
 
 /* Keep GIFs at full width */
-.content-image img[src$=".gif"],
-.content-image img[src$=".GIF"] {
+.content-image img[src*="Daily Brief Cover.webp"],
+.content-image img[src*="Next Read.webp"],
+.content-image img[src*="xplore.webp"],
+.content-image img[src*="conversion.webp"],
+.content-image img[src*="easter egg.webp"] {
   max-width: 100%;
 }
 
@@ -13223,8 +13265,11 @@ html {
 }
 
 /* Keep GIFs at full width in image grids too */
-.image-item img[src$=".gif"],
-.image-item img[src$=".GIF"] {
+.image-item img[src*="Daily Brief Cover.webp"],
+.image-item img[src*="Next Read.webp"],
+.image-item img[src*="xplore.webp"],
+.image-item img[src*="conversion.webp"],
+.image-item img[src*="easter egg.webp"] {
   width: 100%;
 }
 
@@ -14609,7 +14654,7 @@ html {
   object-position: center top;
 }
 
-.lightbox-cover img[src*="ID.png"] {
+.lightbox-cover img[src*="ID.webp"] {
   width: calc(min(360px, 42vh) * 248 / 200) !important;
   height: min(360px, 42vh) !important;
   max-width: calc(min(360px, 42vh) * 248 / 200) !important;
@@ -14630,7 +14675,7 @@ html {
     object-position: center top;
   }
 
-  .lightbox-cover img[src*="ID.png"] {
+  .lightbox-cover img[src*="ID.webp"] {
     width: min(236px, 68vw) !important;
     height: calc(min(236px, 68vw) * 200 / 248) !important;
     max-width: min(236px, 68vw) !important;
