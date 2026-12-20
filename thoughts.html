@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://adeobayomi.com/thoughts.html">
   <link rel="icon" type="image/webp" href="Notionme.webp">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=thoughts-cta4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
@@ -73,8 +73,96 @@
 
 
         
+        <!-- Thought Card 2 -->
+        <div class="thought-card" id="classroom-not-inbox" role="button" tabindex="0" onclick="openThoughtModal(this.querySelector('.see-more-btn'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openThoughtModal(this.querySelector('.see-more-btn'));}">
+          <div class="thought-card-body">
+            <div class="thought-header">
+              <span class="thought-timestamp">December 20, 2026 • 1:37 PM</span>
+              <span class="thought-location">📍 Haines City, FL</span>
+            </div>
+            <h3 class="thought-title">On Agents: Classroom or Inbox?</h3>
+            <p class="thought-preview">We are no longer working with one assistant. We are working with many agents at once: researching, drafting, coding, scheduling, in parallel. But the tools we use to manage them were built for a different era....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></p>
+          </div>
+          <div class="thought-card-media">
+            <img src="Proctor hero.webp" alt="Proctor, a shared classroom for supervising AI agents" loading="lazy">
+          </div>
+          <div class="thought-body-truncated" hidden>
+
+            <p>This thought started with a tweet. Savannah Feder called the decision inbox the biggest UX pattern of 2027: a ranked queue of decisions, filtered from every agent you run, that replaces the chat window for good.</p>
+
+            <blockquote class="tweet-embed"><p lang="en" dir="ltr">the decision inbox is going to be the biggest ux pattern of 2027.<br><br>and it's going to kill the chat window for good.<br><br>intelligence is scaling exponentially while human attention stays fixed.<br><br>that breaks chat, which was built for one conversation at a time with no hierarchy for your attention.<br><br>what comes next is the decision inbox.<br><br>it replaces chat threads with a ranked queue of decisions that need human judgment.<br><br>an attention filter screens claude code, codex, grokbot, slack, email to surface only what needs you.<br><br>every decision teaches it your taste, priorities, and judgment, so the same attention covers more work over time.<br><br>there's a reason this works.<br><br>the decision inbox was inspired by humanity's oldest interface.<br><br>5,000 years ago, humans invented writing as ordered lists to track growing trade.<br><br>and ordered lists are still the fastest way for a human to review at scale.<br><br>that's why the inbox won email, the feed won social, and the decision inbox will win agents.<br><br>because it unlocks a scaling law for human attention.</p>&mdash; Savannah (@SavannahFeder) <a href="https://x.com/SavannahFeder/status/2133772326617702680?ref_src=twsrc%5Etfw">December 18, 2026</a></blockquote>
+
+            <p>I agree that chat breaks once you're running more than one agent. But another inbox felt like the same answer in a new coat, and dax had already put that fatigue best, months earlier:</p>
+
+            <blockquote class="tweet-embed"><p lang="en" dir="ltr">how many times are you guys gonna build this <a href="https://t.co/bsT6mF3BQZ">https://t.co/bsT6mF3BQZ</a></p>&mdash; dax (@thdxr) <a href="https://x.com/thdxr/status/2052872054592929902?ref_src=twsrc%5Etfw">May 8, 2026</a></blockquote>
+
+            <p>So here's what I think comes next instead.</p>
+
+            <br>
+
+            <p class="lead-paragraph">We are no longer working with one assistant. We are working with many agents at once: researching, drafting, coding, scheduling, in parallel. But the tools we use to manage them were built for a different era. We are trying to orchestrate a team of agents through a chat window.</p>
+
+            <br>
+
+            <h4>The problem with threads and inboxes</h4>
+            <p>Today, managing multiple agents means one of two things. Either every agent lives in its own thread, or every agent reports into an inbox. Both break down quickly.</p>
+            <p><b>Threads hide state.</b> To know what an agent is doing, you have to open it, scroll, and reconstruct context. Ten agents means ten conversations to reread.</p>
+            <p><b>Inboxes flatten priority.</b> Every update arrives as a message demanding attention. A finished task, a trivial question, and a critical decision all look the same.</p>
+            <p><b>Both turn you into a dispatcher.</b> You end up approving every step, answering every ping, and losing the work itself in the coordination.</p>
+            <p class="lead-paragraph">The result is that more agents create more noise, not more leverage.</p>
+
+            <br>
+
+            <h4>Three principles for what could come next</h4>
+            <p><b>1. Spatial awareness and body language over conversational navigation.</b> You should understand your agents without opening their threads. Work should have a place. At a glance, you should see who is working on what, what is moving, what is stuck, and what is done. Like walking into a room and reading it instantly, not interviewing everyone one by one.</p>
+            <p><b>2. Ambient intelligence over constant notifications.</b> The environment communicates what matters, when it matters. Progress should be visible without being announced. Interruptions should be reserved for moments that actually need you. Silence should mean things are going well, not that you have missed something.</p>
+            <p><b>3. Human supervision over micromanagement.</b> You provide direction, make consequential decisions, and let agents handle execution. The human role is not to approve every step. It is to set intent, judge tradeoffs, and own the decisions that carry weight. Everything else should flow.</p>
+
+            <br>
+
+            <h4>The defining question</h4>
+            <p class="lead-paragraph">One question will shape this product more than any other: do agents share one common classroom, or does each agent have its own room that you enter?</p>
+            <p>Separate rooms preserve focus but recreate the thread problem: you only see what you walk into. A single shared room preserves overview but can become crowded and shallow.</p>
+
+            <br>
+
+            <img src="Proctor splash.webp" alt="Proctor: every agent visible in one shared classroom" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
+
+            <h4>A shared classroom with doors</h4>
+            <p>I believe in a shared classroom with the ability to enter individual agent workspaces. The classroom is the default. It is where you supervise: every agent visible, status legible, attention drawn only where it is needed. When something deserves depth, you step into that agent's workspace, work closely, and step back out without losing the whole picture. I find that this pattern provides overview by default, depth on demand.</p>
+
+            <br>
+
+            <img src="agent workspace.webp" alt="Proctor: stepping into an individual agent's workspace" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
+
+            <p>This isn’t a settled dogma or a solved architecture; it is an active prototype and a point of view. The tooling for orchestration is barely being born, and these principles are a bet on where the center of gravity has to move once chat-only fatigue inevitably sets in. Proctor does not claim to solve every edge case of spatial telemetry today; it is a speculative design artifact built to test a single question: what happens when we stop treating autonomous agents like an endless messaging queue and start treating it like a room?</p>
+
+            <p>Because it's a prototype, the experience below is simulated. The agents, their tasks, and their check-ins aren't connected to real tools or data; they're there to show how supervising a classroom of agents could feel.</p>
+
+            <br>
+
+            <a class="thought-cta" href="https://proctor-env.netlify.app/" target="_blank" rel="noopener">
+              <span class="thought-cta-media">
+                <img class="thought-cta-thumb" src="Proctor hero.webp" alt="">              </span>
+              <span class="thought-cta-footer">
+                <span class="thought-cta-text">
+                  <span class="thought-cta-title">Step into the classroom</span>
+                  <span class="thought-cta-sub">Try a simulated run of Proctor</span>
+                </span>
+                <span class="thought-cta-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </span>
+            </a>
+
+            <div class="thought-signature">- <span class="sig-initial">A</span>dé Obayomi</div>
+          </div>
+        </div>
+
         <!-- Thought Card 1 -->
-        <div class="thought-card" role="button" tabindex="0" onclick="openThoughtModal(this.querySelector('.see-more-btn'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openThoughtModal(this.querySelector('.see-more-btn'));}">
+        <div class="thought-card" id="interpolation-of-design" role="button" tabindex="0" onclick="openThoughtModal(this.querySelector('.see-more-btn'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openThoughtModal(this.querySelector('.see-more-btn'));}">
           <div class="thought-card-body">
             <div class="thought-header">
               <span class="thought-timestamp">October 25, 2025 • 11:34 PM</span>
@@ -180,6 +268,30 @@
     </div>
   </div>
 
+  <div id="lightbox" class="lightbox" tabindex="-1" aria-modal="true" role="dialog" style="display:none;">
+    <div class="lightbox-content">
+        <div class="lightbox-coverflow" id="lightbox-coverflow" aria-roledescription="carousel" aria-label="Image gallery">
+          <div class="lightbox-coverflow-track" id="lightbox-track"></div>
+        </div>
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="rotate(0 0 0)">
+            <path opacity="0.4" d="M2 11.9991C2 6.47668 6.47729 2 11.9996 2C17.5218 2 21.9991 6.47668 21.9991 11.9991C21.9991 17.5214 17.5218 21.9981 11.9996 21.9981C6.47729 21.9981 2 17.5214 2 11.9991ZM11.9996 3.5C7.30561 3.5 3.5 7.30521 3.5 11.9991C3.5 16.6929 7.30561 20.4981 11.9996 20.4981C16.6935 20.4981 20.4991 16.6929 20.4991 11.9991C20.4991 7.30521 16.6935 3.5 11.9996 3.5Z" fill="#947b57"/>
+            <path d="M10.3698 11.2512L11.7417 9.87834C12.0345 9.58535 12.0344 9.11048 11.7414 8.81768C11.4484 8.52488 10.9736 8.52503 10.6808 8.81801L8.0426 11.4578C7.89905 11.5945 7.80957 11.7874 7.80957 12.0012C7.80957 12.2277 7.90996 12.4307 8.06867 12.5682L10.6807 15.1821C10.9735 15.4751 11.4484 15.4753 11.7414 15.1825C12.0344 14.8897 12.0346 14.4148 11.7418 14.1219L10.3721 12.7512L15.4402 12.7512C15.8544 12.7512 16.1902 12.4154 16.1902 12.0012C16.1902 11.587 15.8544 11.2512 15.4402 11.2512L10.3698 11.2512Z" fill="#947b57"/>
+            </svg>
+            </button>
+          <button id="lightbox-next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="rotate(0 0 0)">
+            <path opacity="0.4" d="M2 11.9991C2 6.47668 6.47729 2 11.9996 2C17.5218 2 21.9991 6.47668 21.9991 11.9991C21.9991 17.5214 17.5218 21.9981 11.9996 21.9981C6.47729 21.9981 2 17.5214 2 11.9991ZM11.9996 3.5C7.30561 3.5 3.5 7.30521 3.5 11.9991C3.5 16.6929 7.30561 20.4981 11.9996 20.4981C16.6935 20.4981 20.4991 16.6929 20.4991 11.9991C20.4991 7.30521 16.6935 3.5 11.9996 3.5Z" fill="#947b57"/>
+            <path d="M13.6279 11.2488H8.55981C8.1456 11.2488 7.80981 11.5846 7.80981 11.9988C7.80981 12.413 8.1456 12.7488 8.55981 12.7488H13.6303L12.2583 14.1217C11.9655 14.4146 11.9656 14.8895 12.2586 15.1823C12.5516 15.4751 13.0265 15.475 13.3193 15.182L15.9574 12.5422C16.101 12.4055 16.1904 12.2126 16.1904 11.9988C16.1904 11.7723 16.0901 11.5693 15.9313 11.4317L13.3193 8.81785C13.0265 8.52485 12.5516 8.52469 12.2586 8.81748C11.9656 9.11027 11.9655 9.58514 12.2583 9.87814L13.6279 11.2488Z" fill="#947b57"/>
+            </svg>
+            </button>
+        </div>
+        <button id="lightbox-close"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="rotate(0 0 0)">
+            <path opacity="0.4" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM3.5 12C3.5 7.30558 7.30558 3.5 12 3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5C7.30558 20.5 3.5 16.6944 3.5 12Z" fill="#947b57"/>
+            <path d="M8.55811 11.25C8.14389 11.25 7.80811 11.5858 7.80811 12C7.80811 12.4142 8.14389 12.75 8.55811 12.75H15.4418C15.856 12.75 16.1918 12.4142 16.1918 12C16.1918 11.5858 15.856 11.25 15.4418 11.25H8.55811Z" fill="#947b57"/>
+            </svg></button>
+      </div>
+  </div>
   <div class="last-row">
     <h4>Get In Touch</h4>
     <div class="social-row">
@@ -212,7 +324,7 @@
 
   </div>
   <div class="toolbar-scrim"></div>
-  <script src="index.js"></script>
+  <script src="index.js?v=thoughts-cta1"></script>
   <script src="particles.js"></script>
   <script src="image-optimizer.js"></script>
   <script>
@@ -493,15 +605,77 @@
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
 
+      if (card.id && window.location.hash !== '#' + card.id) {
+        history.replaceState(null, '', '#' + card.id);
+      }
+
+      renderTweets(modalBody);
+      bindDrawerImages(modalBody);
+
       // Always re-arm write-on for this open
       playSignatureWrite(modalBody);
+    }
+
+    function bindDrawerImages(root) {
+      const imgs = Array.from(root.querySelectorAll('img:not(.thought-cta-thumb)'));
+      imgs.forEach((img, i) => {
+        img.classList.add('thought-zoomable');
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.openLightboxGallery) window.openLightboxGallery(imgs, i);
+        });
+      });
+    }
+
+    let twitterWidgetsPromise = null;
+
+    function loadTwitterWidgets() {
+      if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+      if (!twitterWidgetsPromise) {
+        twitterWidgetsPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://platform.x.com/widgets.js';
+          script.async = true;
+          script.charset = 'utf-8';
+          script.onload = () => resolve(window.twttr);
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+      return twitterWidgetsPromise;
+    }
+
+    // Template tweets stay plain blockquotes so widgets.js never upgrades the hidden copy.
+    function renderTweets(root) {
+      const quotes = root.querySelectorAll('blockquote.tweet-embed');
+      if (!quotes.length) return;
+      quotes.forEach((q) => q.classList.add('twitter-tweet'));
+      loadTwitterWidgets()
+        .then((twttr) => {
+          if (twttr && twttr.widgets && root.isConnected) twttr.widgets.load(root);
+        })
+        .catch(() => {});
+    }
+
+    function openThoughtFromHash() {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const card = document.getElementById(id);
+      if (!card || !card.classList.contains('thought-card')) return;
+      openThoughtModal(card.querySelector('.see-more-btn'));
     }
     
     function closeThoughtModal() {
       const modal = document.getElementById('thoughtModal');
       const content = modal.querySelector('.thought-modal-content');
+      if (!modal.classList.contains('active')) return;
 
       teardownSignatureWatch();
+
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       
       modal.classList.add('closing');
       content.style.transition = 'transform 0.4s cubic-bezier(.87, 0, .13, 1)';
@@ -522,11 +696,16 @@
       }
     });
     
+    // Capture phase so an open lightbox is seen before index.js closes it on the same Escape.
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        closeThoughtModal();
-      }
-    });
+      if (e.key !== 'Escape') return;
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox && lightbox.style.display === 'flex') return;
+      closeThoughtModal();
+    }, true);
+
+    window.addEventListener('hashchange', openThoughtFromHash);
+    openThoughtFromHash();
   </script>
 </body>
 </html>
