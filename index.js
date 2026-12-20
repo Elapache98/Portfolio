@@ -441,7 +441,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!lightbox || lightbox.style.display === 'none') return;
 
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    document.body.style.overflow = '';
+    if (!document.querySelector('.thought-modal.active')) {
+      document.body.style.overflow = '';
+    }
 
     if (isMobile && lightbox.classList.contains('active')) {
       lightbox.classList.add('closing');
@@ -467,8 +469,17 @@ document.addEventListener('DOMContentLoaded', function() {
     showLightbox(currentIndex + 1);
   }
 
-  if (lightbox && lightboxTrack && images.length > 0) {
+  // Lets pages with dynamically inserted images (e.g. thought drawers) reuse the gallery.
+  window.openLightboxGallery = function(list, index) {
+    if (!lightbox || !lightboxTrack || !list || !list.length) return;
+    images = Array.from(list);
+    coverButtons = [];
     buildCovers();
+    showLightbox(index || 0);
+  };
+
+  if (lightbox && lightboxTrack) {
+    if (images.length) buildCovers();
 
     images.forEach((img, idx) => {
       img.style.cursor = 'pointer';
