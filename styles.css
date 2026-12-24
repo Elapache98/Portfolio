@@ -14789,6 +14789,23 @@ html {
   object-position: center top;
 }
 
+/* Closed mobile menu: keep the sheet and its shadow fully off-screen. */
+@media (max-width: 600px) {
+  .floating-toolbar:not(.open):not(.closing) .toolbar-options {
+    transform: translateY(calc(100% + 64px)) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .floating-toolbar.open .toolbar-options,
+  .floating-toolbar.closing .toolbar-options {
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
 @media (max-width: 768px) {
   .photo-row img {
     width: auto;
