@@ -14951,6 +14951,7 @@ html {
 .case-cover--adv {
   background-color: #c5d4ef;
   --nav-clear: 132px;
+  --cover-shift: calc(var(--nav-clear) - 100cqw * 94 / 1481);
 }
 
 .case-cover--daily {
@@ -14984,7 +14985,23 @@ html {
 }
 
 .case-cover--adv::before {
-  background-image: url("adv-search-cover-bg.webp");
+  top: var(--cover-shift);
+  background-image: url("adv-search-cover-bg.webp?v=2");
+}
+
+.case-cover--adv::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: max(0px, calc(var(--cover-shift) + 100cqw * 94 / 1481));
+  background-image: url("adv-search-cover-sky.webp?v=4");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .case-cover--daily::before {
@@ -15009,7 +15026,6 @@ html {
   object-fit: fill;
 }
 
-.case-cover--adv img,
 .case-cover--daily img,
 .case-cover--bertie img {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
@@ -15017,7 +15033,7 @@ html {
 }
 
 .case-cover--adv img {
-  top: calc(var(--nav-clear) - 100cqw * 94 / 1481);
+  top: var(--cover-shift);
 }
 
 .case-cover--daily img {
