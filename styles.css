@@ -442,7 +442,7 @@ width: 20vw;  }
     box-sizing: border-box;
     background-color: #fcfcfc;
     padding: 36px 48px calc(36px + env(safe-area-inset-bottom, 0px));
-    border-top: .75px solid rgba(74, 60, 47, 0.15);
+    border-top: none;
     /* Paint footer color into the overscroll area so the page tint never shows under it */
     box-shadow: 0 100vh 0 0 #fcfcfc;
     display: grid;
@@ -15012,8 +15012,8 @@ html {
 .case-cover--adv img,
 .case-cover--daily img,
 .case-cover--bertie img {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
 }
 
 .case-cover--adv img {
@@ -15021,7 +15021,17 @@ html {
 }
 
 .case-cover--daily img {
-  top: calc(var(--nav-clear) - 100cqw * 157 / 1264);
+  left: 11%;
+  width: 78%;
+  top: calc(var(--nav-clear) - 78cqw * 157 / 1264);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 32px), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 32px), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .case-cover--bertie img {
@@ -15054,6 +15064,18 @@ html {
 
   .case-cover--daily {
     --nav-clear: 136px;
+  }
+
+  .case-cover--daily img {
+    left: 5%;
+    width: 90%;
+    top: calc(var(--nav-clear) - 90cqw * 157 / 1264);
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 20px), transparent 100%),
+      linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 20px), transparent 100%),
+      linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
   }
 
   .case-study-shell .article-layout {
