@@ -14909,4 +14909,156 @@ html {
   }
 }
 
+/* Full-width case study cover, above the TOC / article split */
+.case-study-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.case-cover {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f3efe6;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  height: min(calc(100vw * 1146 / 2166), calc(100vh - 156px));
+  overflow: hidden;
+  container-type: inline-size;
+  --nav-clear: 108px;
+}
+
+.case-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep the cover background behind the nav, and drop the product UI below it. */
+.case-cover--adv,
+.case-cover--daily,
+.case-cover--bertie,
+.case-cover--explore {
+  background-position: center top;
+}
+
+.case-cover--adv {
+  background-color: #c5d4ef;
+  --nav-clear: 132px;
+}
+
+.case-cover--daily {
+  background-color: #f3e4bc;
+  --nav-clear: 128px;
+}
+
+.case-cover--bertie {
+  background-color: #e7e3f8;
+  --nav-clear: 132px;
+}
+
+.case-cover--explore {
+  background-color: #f4f7ff;
+}
+
+.case-cover--notifs {
+  background-color: #4d9f71;
+}
+
+.case-cover--adv::before,
+.case-cover--daily::before,
+.case-cover--bertie::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: left top;
+  z-index: 0;
+}
+
+.case-cover--adv::before {
+  background-image: url("adv-search-cover-bg.webp");
+}
+
+.case-cover--daily::before {
+  background-image: url("daily-brief-cover-bg.webp");
+}
+
+.case-cover--bertie::before {
+  background-image: url("bertie-cover-bg.webp");
+}
+
+.case-cover--adv img,
+.case-cover--daily img,
+.case-cover--bertie img,
+.case-cover--explore img,
+.case-cover--notifs img {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: fill;
+}
+
+.case-cover--adv img,
+.case-cover--daily img,
+.case-cover--bertie img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}
+
+.case-cover--adv img {
+  top: calc(var(--nav-clear) - 100cqw * 94 / 1481);
+}
+
+.case-cover--daily img {
+  top: calc(var(--nav-clear) - 100cqw * 157 / 1264);
+}
+
+.case-cover--bertie img {
+  top: calc(var(--nav-clear) - 100cqw * 91 / 1558);
+}
+
+.case-cover--explore img {
+  top: calc(var(--nav-clear) - 100cqw * 198 / 1886);
+  clip-path: inset(7.1% 0 0 0);
+}
+
+.case-cover--notifs img {
+  top: calc(var(--nav-clear) - 100cqw * 217 / 2166);
+}
+
+.case-study-shell .article-layout {
+  margin-top: 56px;
+}
+
+@media (max-width: 768px) {
+  .case-cover {
+    --nav-clear: 116px;
+    height: min(86vw, calc(100vh - 280px));
+  }
+
+  .case-cover--adv,
+  .case-cover--bertie {
+    --nav-clear: 140px;
+  }
+
+  .case-cover--daily {
+    --nav-clear: 136px;
+  }
+
+  .case-study-shell .article-layout {
+    margin-top: 28px;
+  }
+}
+
 
