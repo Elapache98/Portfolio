@@ -15115,4 +15115,25 @@ html {
   }
 }
 
+/* Home: equal space from the nav to the two cards, and from the cards to the footer */
+@media (min-width: 1025px) {
+  body:has(> .landing-grid) {
+    --home-nav-clear: 85px;
+    justify-content: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: var(--home-nav-clear);
+    box-sizing: border-box;
+  }
+
+  body:has(> .landing-grid) .landing-grid {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  body:has(> .landing-grid) .last-row {
+    margin-top: 0;
+  }
+}
+
 
