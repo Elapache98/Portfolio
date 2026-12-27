@@ -15136,4 +15136,14 @@ html {
   }
 }
 
+/* Hold the case-study slide-up until the password gate is cleared */
+body.article-page.awaiting-password,
+body.article-page:has(#password-gate:not([style*="display: none"])) {
+  animation: none;
+}
+
+body.article-page.case-study-enter {
+  animation: page-fade-in 0.38s ease-out;
+}
+
 
