@@ -1635,6 +1635,25 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   })();
 
+  function playCaseStudyEnterAnimation() {
+    const body = document.body;
+    if (!body.classList.contains('article-page')) return;
+    body.classList.remove('awaiting-password');
+    body.classList.remove('case-study-enter');
+    body.style.animation = 'none';
+    void body.offsetWidth;
+    body.style.animation = '';
+    body.classList.add('case-study-enter');
+  }
+
+  function revealProtectedCaseStudy(passwordGate, articleContent, passwordError) {
+    if (passwordGate) passwordGate.style.display = 'none';
+    if (articleContent) articleContent.style.display = 'flex';
+    if (passwordError) passwordError.style.display = 'none';
+    document.body.classList.remove('password-gate-active');
+    playCaseStudyEnterAnimation();
+  }
+
   // Password gate functionality for explore.html
   if (window.location.pathname.endsWith('explore.html') || 
       window.location.pathname.endsWith('/explore.html') || 
@@ -1663,8 +1682,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isLocalhost) {
       console.log('Development mode detected - bypassing password gate');
-      if (passwordGate) passwordGate.style.display = 'none';
-      if (articleContent) articleContent.style.display = 'flex';
+      revealProtectedCaseStudy(passwordGate, articleContent);
       return; // Skip the rest of the password logic
     }
     
@@ -1685,8 +1703,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (authenticated && (now - timestamp) < SESSION_DURATION) {
           console.log('Valid session found - bypassing password gate');
-          if (passwordGate) passwordGate.style.display = 'none';
-          if (articleContent) articleContent.style.display = 'flex';
+          revealProtectedCaseStudy(passwordGate, articleContent);
           return; // Skip password gate
         } else {
           console.log('Session expired, removing...');
@@ -1758,12 +1775,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           
           // Correct password - grant access for this session only
-          passwordGate.style.display = 'none';
-          articleContent.style.display = 'flex';
-          passwordError.style.display = 'none';
-          
-          // Remove body scroll prevention class
-          document.body.classList.remove('password-gate-active');
+          revealProtectedCaseStudy(passwordGate, articleContent, passwordError);
           
           // Additional scroll reset after content loads
           setTimeout(() => {
@@ -1921,8 +1933,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isLocalhost) {
       console.log('Development mode detected - bypassing password gate');
-      if (passwordGate) passwordGate.style.display = 'none';
-      if (articleContent) articleContent.style.display = 'flex';
+      revealProtectedCaseStudy(passwordGate, articleContent);
       return; // Skip the rest of the password logic
     }
     
@@ -1943,8 +1954,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (authenticated && (now - timestamp) < SESSION_DURATION) {
           console.log('Valid session found - bypassing password gate');
-          if (passwordGate) passwordGate.style.display = 'none';
-          if (articleContent) articleContent.style.display = 'flex';
+          revealProtectedCaseStudy(passwordGate, articleContent);
           return; // Skip password gate
         } else {
           console.log('Session expired, removing...');
@@ -2016,12 +2026,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           
           // Correct password - grant access for this session only
-          passwordGate.style.display = 'none';
-          articleContent.style.display = 'flex';
-          passwordError.style.display = 'none';
-          
-          // Remove body scroll prevention class
-          document.body.classList.remove('password-gate-active');
+          revealProtectedCaseStudy(passwordGate, articleContent, passwordError);
           
           // Additional scroll reset after content loads
           setTimeout(() => {
@@ -2153,8 +2158,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isLocalhost) {
       console.log('Development mode detected - bypassing password gate');
-      if (passwordGate) passwordGate.style.display = 'none';
-      if (articleContent) articleContent.style.display = 'flex';
+      revealProtectedCaseStudy(passwordGate, articleContent);
       return; // Skip the rest of the password logic
     }
     
@@ -2174,8 +2178,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (authenticated && (now - timestamp) < SESSION_DURATION) {
           console.log('Valid session found - bypassing password gate');
-          if (passwordGate) passwordGate.style.display = 'none';
-          if (articleContent) articleContent.style.display = 'flex';
+          revealProtectedCaseStudy(passwordGate, articleContent);
           return; // Skip password gate
         } else {
           console.log('Session expired, removing...');
@@ -2246,12 +2249,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           
           // Correct password - grant access for this session only
-          passwordGate.style.display = 'none';
-          articleContent.style.display = 'flex';
-          passwordError.style.display = 'none';
-          
-          // Remove body scroll prevention class
-          document.body.classList.remove('password-gate-active');
+          revealProtectedCaseStudy(passwordGate, articleContent, passwordError);
           
           // Additional scroll reset after content loads
           setTimeout(() => {
@@ -2384,8 +2382,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isLocalhost) {
       console.log('Development mode detected - bypassing password gate');
-      if (passwordGate) passwordGate.style.display = 'none';
-      if (articleContent) articleContent.style.display = 'flex';
+      revealProtectedCaseStudy(passwordGate, articleContent);
       return; // Skip the rest of the password logic
     }
     
@@ -2405,8 +2402,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (authenticated && (now - timestamp) < SESSION_DURATION) {
           console.log('Valid session found - bypassing password gate');
-          if (passwordGate) passwordGate.style.display = 'none';
-          if (articleContent) articleContent.style.display = 'flex';
+          revealProtectedCaseStudy(passwordGate, articleContent);
           return; // Skip password gate
         } else {
           console.log('Session expired, removing...');
@@ -2477,12 +2473,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           
           // Correct password - grant access for this session only
-          passwordGate.style.display = 'none';
-          articleContent.style.display = 'flex';
-          passwordError.style.display = 'none';
-          
-          // Remove body scroll prevention class
-          document.body.classList.remove('password-gate-active');
+          revealProtectedCaseStudy(passwordGate, articleContent, passwordError);
           
           // Additional scroll reset after content loads
           setTimeout(() => {
@@ -2615,8 +2606,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (isLocalhost) {
       console.log('Development mode detected - bypassing password gate');
-      if (passwordGate) passwordGate.style.display = 'none';
-      if (articleContent) articleContent.style.display = 'flex';
+      revealProtectedCaseStudy(passwordGate, articleContent);
       return; // Skip the rest of the password logic
     }
     
@@ -2636,8 +2626,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (authenticated && (now - timestamp) < SESSION_DURATION) {
           console.log('Valid session found - bypassing password gate');
-          if (passwordGate) passwordGate.style.display = 'none';
-          if (articleContent) articleContent.style.display = 'flex';
+          revealProtectedCaseStudy(passwordGate, articleContent);
           return; // Skip password gate
         } else {
           console.log('Session expired, removing...');
@@ -2708,12 +2697,7 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           
           // Correct password - grant access for this session only
-          passwordGate.style.display = 'none';
-          articleContent.style.display = 'flex';
-          passwordError.style.display = 'none';
-          
-          // Remove body scroll prevention class
-          document.body.classList.remove('password-gate-active');
+          revealProtectedCaseStudy(passwordGate, articleContent, passwordError);
           
           // Additional scroll reset after content loads
           setTimeout(() => {
