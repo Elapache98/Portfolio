@@ -15155,4 +15155,111 @@ body.article-page.case-study-enter {
   animation: page-fade-in 0.38s ease-out;
 }
 
+/* Pixel forest footer (footer-forest.js). The treetops are the top edge, so the
+   footer itself stays transparent and the scene sits directly on the page. */
+.last-row.has-footer-forest {
+  /* 16px of space above the trees. A border, not a margin, because margin-top: auto
+     is what pins the footer to the bottom on short pages. */
+  border-top: 16px solid transparent;
+  min-height: 176px;
+  align-content: center;
+  align-items: center;
+  /* The extra 16px on top sets the containers 8px below true center, which looks
+     more centered because the treetops are heavier than the grass */
+  padding-top: 32px;
+  padding-bottom: 16px;
+  background-color: transparent;
+  box-shadow: 0 160px 0 0 #e8e0ce;
+}
 
+.last-row.has-footer-forest::after {
+  display: none;
+}
+
+.last-row.has-footer-forest {
+  grid-template-columns: 1fr auto;
+}
+
+/* "Get In Touch" and the social icons share one white container */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  padding: 6px 14px 6px 18px;
+  background: #ffffff;
+  border-radius: 50px;
+}
+
+.last-row.has-footer-forest p {
+  padding-left: 16px;
+  padding-right: 16px;
+  border-radius: 50px;
+}
+
+.last-row .footer-contact h4 {
+  padding: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+.last-row.has-footer-forest .social-row {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.last-row.has-footer-forest .social-row .sec-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(148, 123, 87, 0.35);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.last-row.has-footer-forest .social-row .sec-btn:hover {
+  border-color: #d0bc92;
+}
+
+.last-row.has-footer-forest .social-row .sec-btn:focus-visible {
+  border-color: #947b57;
+}
+
+.last-row.has-footer-forest .social-row .sec-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.last-row.has-footer-forest .social-row .sec-btn svg path {
+  fill: #5b4b34;
+}
+
+.last-row > .footer-forest {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 768px) {
+  .last-row.has-footer-forest {
+    min-height: 196px;
+  }
+}
+
+/* Stack the copyright line before it gets close enough to cover the house */
+@media (max-width: 600px) {
+  .last-row.has-footer-forest {
+    row-gap: 12px;
+  }
+
+  .last-row.has-footer-forest p {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+}
