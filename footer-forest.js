@@ -104,7 +104,7 @@
     const unit = Math.min(W * 0.5, 210);
     const ground = H - horizon;
     // On small screens the contact bar fills the left, so the house goes in the space beside it
-    const endX = W <= 200 ? ((W + 94) / 2 - cx) / unit : Math.max(0.09, (113 - cx) / unit);
+    const endX = W <= 200 ? ((W + 86) / 2 - cx) / unit : Math.max(0.09, (113 - cx) / unit);
     const pts = [
       [-0.66, 1.25], [-0.46, 0.9], [-0.06, 0.64], [0.46, 0.5],
       [0.3, 0.32], [-0.2, 0.24], [-0.16, 0.14], [endX, 0.07]
