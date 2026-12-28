@@ -14592,7 +14592,7 @@ html {
 
 .amadeus-split {
   position: fixed;
-  z-index: 10001;
+  z-index: 1000; /* level with the logo, under the summary sheet (10000) */
   margin: 0;
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -15180,45 +15180,65 @@ body.article-page.case-study-enter {
   grid-template-columns: 1fr auto;
 }
 
-/* "Get In Touch" and the social icons share one white container */
+/* Same liquid glass as .floating-toolbar */
+.footer-contact,
+.last-row.has-footer-forest > p {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  box-shadow:
+    0 4px 14px 0 rgba(31, 38, 135, 0.06),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* "Get In Touch" and the social icons share one container */
 .footer-contact {
   display: flex;
   align-items: center;
   justify-self: start;
   gap: 12px;
   padding: 6px 14px 6px 18px;
-  background: #ffffff;
   border-radius: 50px;
 }
 
-.last-row.has-footer-forest p {
+.last-row.has-footer-forest > p {
   padding-left: 16px;
   padding-right: 16px;
   border-radius: 50px;
 }
 
-.last-row .footer-contact h4 {
+.last-row .footer-contact p {
   padding: 0;
   background: none;
+  font-size: 14px;
+  line-height: 1.25;
   white-space: nowrap;
 }
 
 .last-row.has-footer-forest .social-row {
   flex-wrap: nowrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid rgba(148, 123, 87, 0.35);
+  border: 1px solid transparent; /* coloured on hover, so nothing shifts */
   border-radius: 50%;
-  background: #ffffff;
+  background: transparent;
   box-shadow: none;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn:hover {
+  background: #ffffff;
   border-color: #d0bc92;
 }
 
@@ -15257,7 +15277,7 @@ body.article-page.case-study-enter {
     row-gap: 12px;
   }
 
-  .last-row.has-footer-forest p {
+  .last-row.has-footer-forest > p {
     grid-column: 1 / -1;
     justify-self: start;
     text-align: left;
