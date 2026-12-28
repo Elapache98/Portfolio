@@ -868,7 +868,6 @@ img.preloaded {
 }
 
 /* Feature image styling is handled by .image-item img which provides:
-   - Box shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
    - Border radius: 8px
    - Lightbox functionality
    - Fade-in animations
@@ -878,6 +877,16 @@ img.preloaded {
   height: auto; /* Natural image height */
   max-height: 480px; /* Uniform max height for consistency - 20% taller */
   object-fit: cover; /* Maintain aspect ratio and fill container */
+}
+
+/* Feature card images sit flush: slider images already have no shadow,
+   so static and GIF images in the same cards should match. */
+.feature-card .feature-image img,
+.feature-card .image-item img,
+.feature-card .slider-image,
+.feature-card .gif-interactive,
+.feature-card .gif-loading {
+  box-shadow: none;
 }
 
 /* Mobile responsive adjustments */

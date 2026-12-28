@@ -322,20 +322,20 @@ document.addEventListener('DOMContentLoaded', function() {
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxPrev = document.getElementById('lightbox-prev');
   const lightboxNext = document.getElementById('lightbox-next');
-
+  
   const isCaseStudyLightbox =
     isExplorePage || isBertiePage || isAiNotificationsPage || isAdvancedSearchPage || isDailyBriefPage;
-
+  
   let images;
   if (isCaseStudyLightbox) {
-    images = Array.from(document.querySelectorAll('.image-item img, .content-image img')).filter(img =>
-      !img.classList.contains('logo-image') &&
+    images = Array.from(document.querySelectorAll('.image-item img, .content-image img')).filter(img => 
+      !img.classList.contains('logo-image') && 
       !img.classList.contains('slider-image')
     );
   } else {
     images = Array.from(document.querySelectorAll('.photo-row img'));
   }
-
+  
   let currentIndex = 0;
   let coverButtons = [];
 
@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
         el.style.filter = 'saturate(0.55) blur(6px)';
         return;
       }
-
+      
       el.style.visibility = 'visible';
       el.style.pointerEvents = offset === 0 ? 'none' : 'auto';
       const x = offset * spacing;
@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', function() {
       lightbox.classList.add('closing');
       lightbox.classList.remove('active');
       setTimeout(() => {
-        lightbox.style.display = 'none';
+    lightbox.style.display = 'none';
         lightbox.classList.remove('closing');
         lightboxDesc.textContent = '';
       }, 400);
@@ -496,12 +496,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (lightboxPrev) lightboxPrev.addEventListener('click', function(e) { e.stopPropagation(); showPrev(); });
     if (lightboxNext) lightboxNext.addEventListener('click', function(e) { e.stopPropagation(); showNext(); });
 
-    lightbox.addEventListener('click', function(e) {
+  lightbox.addEventListener('click', function(e) {
       // Close only when clicking the scrim outside the modal
-      if (e.target === lightbox) closeLightbox();
-    });
+    if (e.target === lightbox) closeLightbox();
+  });
 
-    document.addEventListener('keydown', function(e) {
+  document.addEventListener('keydown', function(e) {
       if (lightbox.style.display !== 'flex') return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showPrev();
