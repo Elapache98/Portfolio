@@ -15217,9 +15217,10 @@ body.article-page.case-study-enter {
 .last-row .footer-contact p {
   padding: 0;
   background: none;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.25;
   white-space: nowrap;
+  font-weight: 700;
 }
 
 .last-row.has-footer-forest .social-row {
@@ -15228,8 +15229,8 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 1px solid transparent; /* coloured on hover, so nothing shifts */
   border-radius: 50%;
@@ -15247,8 +15248,8 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg path {
@@ -15281,5 +15282,101 @@ body.article-page.case-study-enter {
     grid-column: 1 / -1;
     justify-self: start;
     text-align: left;
+  }
+}
+
+/* Recently played songs under Amadeus's answer (about page) */
+#recentSongs {
+  display: grid;
+  flex: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(150px, 1fr);
+  gap: 8px;
+  margin: 0 -8px -12px;
+  padding: 8px 8px 12px; /* room for the card shadows, cancelled out by the margin */
+  overflow: auto hidden; /* one row that scrolls sideways when it doesn't fit */
+  list-style: none;
+  scrollbar-width: none;
+}
+
+#recentSongs::-webkit-scrollbar {
+  display: none;
+}
+
+#recentSongs li {
+  min-width: 0;
+  animation: song-in 0.4s ease-out both;
+}
+
+#recentSongs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.song-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(148, 123, 87, 0.12);
+  color: #947b57;
+  font-size: 18px;
+}
+
+.song-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.song-title,
+.song-artist {
+  overflow: hidden;
+  font-family: 'inter', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.song-artist {
+  color: #737373;
+}
+
+#recentSongs a[href]:hover .song-title {
+  color: #7a6443;
+}
+
+@keyframes song-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recentSongs li {
+    animation: none;
   }
 }
