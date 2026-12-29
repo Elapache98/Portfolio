@@ -3152,12 +3152,334 @@ const aiAnswers = {
     "😂🤣 - Ahem.... Pardon me 🕴️, but Adé trained me to not answer this question.",
     "🤐 - Ok between you and me...it's <span class=\"blur-text\">\" <b>Error 404</b> \"</span>. 🫣",
     "🥸 - Even AI has boundaries... This topic is off-limits per Adé's instructions."
+  ],
+
+  // Backup lines. loadListening() swaps in Adé's real songs, keeping the same number of answers.
+  "3": [
+    "🎧 - Adé's headphones are on, but he hasn't told me what's playing. Try me again in a bit.",
+    "📡 - I lost the signal to Adé's headphones. Knowing him, there's music on somewhere.",
+    "🤫 - Adé's keeping the aux to himself right now. Check back later.",
+    "📻 - Adé FM is off air for a moment. Please enjoy this silence, carefully selected by me.",
+    "🗒️ - No listening report today. Either he's in deep focus or his headphones died."
   ]
 };
+
+// Recent listening for the "Recent Tunes" pill.
+// FastScrobbler on Adé's Mac logs Apple Music plays to ListenBrainz; reading them needs no key.
+const LISTENING_URL = 'https://api.listenbrainz.org/1/user/Elapache98/listens?count=25';
+const LISTENING_MAX_AGE = 60 * 1000;
+let listeningLoadedAt = 0;
+let recentSongs = [];
+
+// Song names come from outside the site, so never let them become markup
+function escapeTags(text) {
+  return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Lowercase letters and digits only, without anything in brackets, for comparing names
+function plainName(text) {
+  return (text || '')
+    .replace(/\s*[([].*?[)\]]/g, '')
+    .replace(/ - (Single|EP)$/i, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function pickSongs(listens, limit) {
+  const songs = new Map();
+  listens.forEach(listen => {
+    const meta = listen.track_metadata || {};
+    if (!meta.track_name || !meta.artist_name) return;
+    const title = meta.track_name
+      // Guests and remaster notes, even when a guest's name has its own brackets
+      .replace(/\s*[([](?:[^()[\]]|[([][^()[\]]*[)\]])*?\b(?:feat|ft|remaster(?:ed)?)\b(?:[^()[\]]|[([][^()[\]]*[)\]])*[)\]]/gi, '')
+      .trim() || meta.track_name;
+    const artist = meta.artist_name.split(/\s+[([]?(?:feat\.?|ft\.?|featuring)\s/i)[0].trim();
+    const key = (title + '|' + artist).toLowerCase();
+    const song = songs.get(key);
+    if (song) song.plays++;
+    else songs.set(key, { key, title, artist, album: meta.release_name || '', playedAt: listen.listened_at, plays: 1 });
+  });
+  return [...songs.values()].slice(0, limit);
+}
+
+async function askApple(path, params) {
+  const response = await fetch(`https://itunes.apple.com/${path}?` + new URLSearchParams(params));
+  return (await response.json()).results;
+}
+
+function bestMatch(song, results) {
+  const score = result =>
+    (plainName(result.trackName) === plainName(song.title) ? 2 : 0) +
+    (song.album && plainName(result.collectionName) === plainName(song.album) ? 2 : 0);
+  return results
+    .filter(result => plainName(result.artistName).includes(plainName(song.artist)) && score(result) > 0)
+    .sort((x, y) => score(y) - score(x))[0];
+}
+
+async function searchCover(song) {
+  let best = bestMatch(song, await askApple('search', { term: `${song.artist} ${song.title}`, entity: 'song', limit: 10 }));
+  if (!best) {
+    // Apple's search misses some lesser-known songs, so look through the artist's own catalogue
+    const artists = await askApple('search', { term: song.artist, entity: 'musicArtist', limit: 5 });
+    const artist = artists.find(result => plainName(result.artistName) === plainName(song.artist));
+    if (artist) best = bestMatch(song, await askApple('lookup', { id: artist.artistId, entity: 'song', limit: 200 }));
+  }
+  return best
+    ? {
+        image: best.artworkUrl100.replace('100x100bb', '300x300bb'),
+        link: best.trackViewUrl,
+        genre: best.primaryGenreName || '',
+        year: parseInt(best.releaseDate, 10) || 0
+      }
+    : null;
+}
+
+// Cover, Apple Music link, genre and year for a song, looked up once. Null when nothing fits.
+const songDetails = new Map();
+function findCover(song) {
+  if (!songDetails.has(song.key)) {
+    songDetails.set(song.key, searchCover(song).catch(() => {
+      songDetails.delete(song.key); // connection trouble, so allow another try
+      return null;
+    }));
+  }
+  return songDetails.get(song.key);
+}
+
+// Amadeus's opinions. They only use a song's name and genre, so they work for whatever is played next.
+// Apple's genre labels can be off, so the lines never name the genre.
+const GENRE_THOUGHTS = [
+  [/afro|african|alt[eé]|amapiano|highlife/i, [
+    song => `${song} is on, so expect shoulder movement at the desk.`,
+    song => `You can take the man out of Lagos, but ${song} is staying in the queue.`,
+    song => `${song} makes sitting still feel like a bug.`,
+    song => `${song} turned a quiet afternoon into a small party.`,
+    song => `Nobody has ever sat through ${song} without nodding. I checked.`
+  ]],
+  [/hip-hop|rap/i, [
+    song => `FYI, ${song} adds about 20% to his typing speed.`,
+    song => `I tried rapping along to ${song}. I prefer not to talk about it.`,
+    song => `${song} is what confidence sounds like before a design review.`,
+    song => `Head nodding was detected during ${song}.`,
+    song => `${song} came on and his cursor started moving with purpose.`
+  ]],
+  [/r&b|soul|funk/i, [
+    song => `${song} might be smoother than some of the transitions he's ever prototyped.`,
+    song => `${song} has me feeling things I wasn't trained on.`,
+    song => `${song} is best enjoyed with the lights low and notifications off.`,
+    song => `${song} has better easing than most animations.`
+  ]],
+  [/dance|electronic|house|techno/i, [
+    song => `${song} makes even renaming layers feel urgent.`,
+    song => `${song} and I are both electronic, so I may be biased.`,
+    song => `${song} has the energy of a prototype working on the first try.`,
+    song => `My fans started spinning in time with ${song}.`
+  ]],
+  [/christian|gospel|worship/i, [
+    song => `${song} is doing more for team morale than I am.`,
+    song => `${song} is a very good way to start a day.`,
+    song => `${song} lifted the mood in here, and I live on a server.`
+  ]],
+  [/reggae|dancehall/i, [
+    song => `${song} lowered my CPU temperature by a few degrees.`,
+    song => `${song} makes every deadline look further away.`,
+    song => `${song} is on, so all worries are paused.`
+  ]],
+  [/jazz|classical|soundtrack|instrumental/i, [
+    song => `${song} means he's concentrating. I'd email instead.`,
+    song => `${song} makes moving pixels feel like cinema.`,
+    song => `${song} has me sitting up straighter, which is hard without a spine.`
+  ]],
+  [/rock|metal|punk|alternative|indie/i, [
+    song => `${song} suggests a deadline is nearby.`,
+    song => `There is definitely air guitar happening during ${song}.`,
+    song => `${song} deserves better speakers than the ones I have.`,
+    song => `${song} is main character music, and he knows it.`
+  ]],
+  [/pop|singer|folk|country|latin/i, [
+    song => `${song} has been stuck in my memory, and I have a lot of memory.`,
+    song => `He knows every word of ${song}. He'll deny it.`,
+    song => `${song} has a chorus that should come with a warning.`,
+    song => `${song} is the kind of song you play once and hear all week.`
+  ]]
+];
+
+const ANY_SONG_THOUGHTS = [
+  song => `I ran the numbers on ${song}. The numbers said turn it up!`,
+  song => `I have no notes on ${song}, which is the nicest thing I could say.`,
+  song => `${song} passed my quality checks on the first try.`,
+  song => `If you only try one of his picks today, make it ${song}.`,
+  song => `${song} was a good call. I'd have made it too, if I had hands.`
+];
+
+const GENERAL_THOUGHTS = [
+  "I'd give it a standing ovation, if I could stand.",
+  'My taste is only as good as my training data, and even I approve.',
+  'I asked to add a song. I was told to stick to answering questions.',
+  "No further comment. I'm busy nodding along.",
+  "I'd dance, but I'm mostly text."
+];
+
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+// Different thoughts about these songs, best first: patterns across them, then one per song
+function songThoughts(songs, details, count) {
+  const bold = song => `<b>${escapeTags(song.title)}</b>`;
+  const patterns = [];
+
+  const repeat = songs.find(song => song.plays >= 3);
+  if (repeat) patterns.push(`That's ${repeat.plays} recent plays of ${bold(repeat)}. I've stopped asking.`);
+
+  const byArtist = {};
+  songs.forEach(song => { (byArtist[song.artist] = byArtist[song.artist] || []).push(song); });
+  const favourite = Object.keys(byArtist).sort((x, y) => byArtist[y].length - byArtist[x].length)[0];
+  if (byArtist[favourite].length > 1) {
+    patterns.push(`${['Two', 'Three', 'Four', 'All five'][byArtist[favourite].length - 2]} of these are by ${escapeTags(favourite)}. I'd call that a phase.`);
+  }
+
+  const oldest = songs
+    .map((song, i) => ({ song, year: details[i] ? details[i].year : 0 }))
+    .filter(item => item.year && item.year < 2005)
+    .sort((x, y) => x.year - y.year)[0];
+  if (oldest) patterns.push(`${bold(oldest.song)} has been around since at least ${oldest.year}, and he still hasn't let it rest.`);
+
+  const used = new Set();
+  const perSong = songs.map((song, i) => {
+    const genre = details[i] && GENRE_THOUGHTS.find(([pattern]) => pattern.test(details[i].genre));
+    const line = shuffle(genre ? genre[1] : []).concat(shuffle(ANY_SONG_THOUGHTS)).find(option => !used.has(option));
+    if (!line) return null;
+    used.add(line);
+    return line(bold(song));
+  }).filter(Boolean);
+
+  return shuffle([...patterns, ...shuffle(perSong), ...shuffle(GENERAL_THOUGHTS)].slice(0, count));
+}
+
+function timeAgo(seconds) {
+  const minutes = Math.floor((Date.now() / 1000 - seconds) / 60);
+  const say = (amount, unit) => `${amount} ${unit}${amount === 1 ? '' : 's'} ago`;
+  if (minutes < 2) return 'moments ago';
+  if (minutes < 60) return say(minutes, 'minute');
+  if (minutes < 60 * 24) return say(Math.floor(minutes / 60), 'hour');
+  return say(Math.floor(minutes / 60 / 24), 'day');
+}
+
+// Kept until the songs change, so a refresh partway through doesn't repeat a thought
+let keptThoughts = { songs: '', lines: [] };
+
+// Five ways to say it, each ending with a different thought. details holds findCover() results.
+function listeningAnswers(songs, details = []) {
+  const join = items => items.length < 2
+    ? items.join('')
+    : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+  const titles = songs.map(song => `<b>${escapeTags(song.title)}</b>`);
+  const latest = `${titles[0]} by ${escapeTags(songs[0].artist)}`;
+  const rest = join(titles.slice(1));
+  const more = text => rest ? ` ${text} ${rest}.` : '';
+  const answers = [
+    `🎧 - Fresh out of Adé's headphones: ${latest}.` + more('Before that, it was'),
+    `🕵️ - I checked his listening history so you don't have to. The latest is ${latest}.` + more('Also in rotation:'),
+    `🎶 - Hand Adé the aux and you're getting ${join(titles)}.`,
+    `📻 - You're listening to Adé FM. That was ${latest}.` + more('Earlier on the show:'),
+    `🗒️ - Listening report. ${latest} went on ${timeAgo(songs[0].playedAt)}.` + more('Also on file:')
+  ];
+  const current = JSON.stringify(songs.map((song, i) => [song.key, song.plays, !!details[i]]));
+  if (keptThoughts.songs !== current) {
+    keptThoughts = { songs: current, lines: songThoughts(songs, details, answers.length) };
+  }
+  return answers.map((answer, i) => `${answer} ${keptThoughts.lines[i]}`);
+}
+
+async function loadListening() {
+  if (Date.now() - listeningLoadedAt < LISTENING_MAX_AGE) return;
+  listeningLoadedAt = Date.now();
+  // ListenBrainz now and then answers with a browser check instead of data, so try twice
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch(LISTENING_URL);
+      if (!response.ok) throw new Error('ListenBrainz returned ' + response.status);
+      const data = await response.json();
+      const songs = pickSongs(data.payload.listens, 5);
+      if (songs.length) {
+        recentSongs = songs;
+        if (!songs.every(song => songDetails.has(song.key))) aiAnswers["3"] = listeningAnswers(songs);
+        // Once genres and years are in, write them again with better-informed thoughts
+        const details = await Promise.all(songs.map(findCover));
+        aiAnswers["3"] = listeningAnswers(songs, details);
+      }
+      return;
+    } catch (error) {
+      // Fall through to the retry
+    }
+  }
+  listeningLoadedAt = 0; // let the next click try again
+}
+
+function hideRecentSongs() {
+  const list = document.getElementById('recentSongs');
+  if (list) list.remove();
+}
+
+function showRecentSongs(songs) {
+  hideRecentSongs();
+  const wrapper = document.querySelector('#output .typer-wrapper');
+  if (!wrapper || !songs.length) return;
+
+  const list = document.createElement('ul');
+  list.id = 'recentSongs';
+  list.setAttribute('aria-label', 'Recently played songs');
+  songs.forEach((song, index) => {
+    const item = document.createElement('li');
+    item.style.animationDelay = index * 70 + 'ms';
+    const link = document.createElement('a');
+    link.title = `${song.title} by ${song.artist}`; // full name when the text is cut off
+    const cover = document.createElement('span');
+    cover.className = 'song-cover';
+    cover.textContent = '♪'; // stays if no artwork is found
+    cover.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('span');
+    title.className = 'song-title';
+    title.textContent = song.title;
+    const artist = document.createElement('span');
+    artist.className = 'song-artist';
+    artist.textContent = song.artist;
+    const text = document.createElement('span');
+    text.className = 'song-text';
+    text.append(title, artist);
+    link.append(cover, text);
+    item.append(link);
+    list.append(item);
+
+    findCover(song).then(found => {
+      if (!found) return;
+      link.href = found.link;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const image = new Image();
+      image.alt = '';
+      image.className = 'loaded'; // the page hides images without this class
+      image.onload = () => cover.replaceChildren(image);
+      image.src = found.image;
+    });
+  });
+  wrapper.after(list);
+}
+
+if (document.querySelector('.radio-pill[data-value="3"]')) loadListening();
 
 // Track answer indices for each question - randomize initial indices
 let answerIndices = {
   "2": Math.floor(Math.random() * aiAnswers["2"].length),
+  "3": Math.floor(Math.random() * aiAnswers["3"].length),
   "4": Math.floor(Math.random() * aiAnswers["4"].length)
 };
 
@@ -3167,6 +3489,7 @@ let initialIndices = { ...answerIndices };
 // Track which answers have been shown for each question
 let shownAnswers = {
   "2": new Set(),
+  "3": new Set(),
   "4": new Set()
 };
 
@@ -3332,6 +3655,35 @@ function showThinkingState(callback) {
     // Fallback if elements don't exist
     callback();
   }
+}
+
+// Think, type the selected pill's current answer, then offer another or run out of tokens
+function answerSelectedPill() {
+  hideRecentSongs();
+  if (selectedValue === '3') loadListening();
+  showThinkingState(() => {
+    // Picked after thinking, so freshly loaded listening is included
+    const currentAnswer = aiAnswers[selectedValue][answerIndices[selectedValue]];
+    const songs = selectedValue === '3' ? recentSongs : [];
+    disableUnselectedPills();
+    typeWriter(currentAnswer, typedTextElement, 50, () => {
+      showRecentSongs(songs);
+      markAnswerAsShown(selectedValue, answerIndices[selectedValue]);
+      // Show redo button only if there are unshown variations
+      if (!allAnswersShown(selectedValue)) {
+        enableAllPills();
+        showRedoButton();
+      } else {
+        // Show tokens alert when all answers are exhausted
+        showTokensAlert();
+        // Disable this pill for 1 hour
+        disablePill(selectedValue);
+        // Enable all pills first, then update states (so other pills become clickable)
+        enableAllPills();
+        updatePillStates();
+      }
+    });
+  });
 }
 
 function typeWriter(text, element, baseSpeed = 35, callback = null) {
@@ -3502,6 +3854,8 @@ function enableAllPills() {
 }
 
 function clearThinkingState() {
+  hideRecentSongs();
+
   // Clear any pending thinking timeout
   if (thinkingTimeout) {
     clearTimeout(thinkingTimeout);
@@ -3694,6 +4048,8 @@ function createRedoButton() {
   
   // Add click handler
   redoBtn.addEventListener('click', function() {
+    // The hidden button can still be pressed from the keyboard, so ignore it mid-answer
+    if (thinkingTimeout || isTyping) return;
     if (selectedValue && aiAnswers[selectedValue]) {
       // Cycle to next answer
       answerIndices[selectedValue] = (answerIndices[selectedValue] + 1) % aiAnswers[selectedValue].length;
@@ -3703,27 +4059,7 @@ function createRedoButton() {
       hideTokensAlert();
       
       // Show new answer
-      const currentAnswer = aiAnswers[selectedValue][answerIndices[selectedValue]];
-      showThinkingState(() => {
-        disableUnselectedPills();
-        typeWriter(currentAnswer, typedTextElement, 50, () => {
-          // Mark this answer as shown
-          markAnswerAsShown(selectedValue, answerIndices[selectedValue]);
-          // Show redo button only if there are still unshown variations
-          if (!allAnswersShown(selectedValue)) {
-            enableAllPills();
-            showRedoButton();
-          } else {
-            // Show tokens alert when all answers are exhausted
-            showTokensAlert();
-            // Disable this pill for 1 hour
-            disablePill(selectedValue);
-            // Enable all pills first, then update states (so other pills become clickable)
-            enableAllPills();
-            updatePillStates();
-          }
-        });
-      });
+      answerSelectedPill();
     }
   });
   
@@ -3845,27 +4181,7 @@ radioPills.forEach(pill => {
     
     // Trigger the AI response with thinking state
     if (selectedValue && aiAnswers[selectedValue] && typedTextElement) {
-      const currentAnswer = aiAnswers[selectedValue][answerIndices[selectedValue]];
-      showThinkingState(() => {
-        disableUnselectedPills();
-        typeWriter(currentAnswer, typedTextElement, 50, () => {
-          // Mark this answer as shown
-          markAnswerAsShown(selectedValue, answerIndices[selectedValue]);
-          // Show redo button only if there are unshown variations
-          if (!allAnswersShown(selectedValue)) {
-            enableAllPills();
-            showRedoButton();
-          } else {
-            // Show tokens alert when all answers are exhausted
-            showTokensAlert();
-            // Disable this pill for 1 hour
-            disablePill(selectedValue);
-            // Enable all pills first, then update states (so other pills become clickable)
-            enableAllPills();
-            updatePillStates();
-          }
-        });
-      });
+      answerSelectedPill();
     }
   });
 });
@@ -3876,27 +4192,7 @@ if (generateBtn) {
     if (selectedValue && aiAnswers[selectedValue]) {
       hideRedoButton();
       hideTokensAlert();
-      const currentAnswer = aiAnswers[selectedValue][answerIndices[selectedValue]];
-      showThinkingState(() => {
-        disableUnselectedPills();
-        typeWriter(currentAnswer, typedTextElement, 50, () => {
-          // Mark this answer as shown
-          markAnswerAsShown(selectedValue, answerIndices[selectedValue]);
-          // Show redo button only if there are unshown variations
-          if (!allAnswersShown(selectedValue)) {
-            enableAllPills();
-            showRedoButton();
-          } else {
-            // Show tokens alert when all answers are exhausted
-            showTokensAlert();
-            // Disable this pill for 1 hour
-            disablePill(selectedValue);
-            // Enable all pills first, then update states (so other pills become clickable)
-            enableAllPills();
-            updatePillStates();
-          }
-        });
-      });
+      answerSelectedPill();
     }
   });
 }
@@ -3906,6 +4202,7 @@ if (clearBtn) {
   clearBtn.addEventListener('click', function() {
     if (typedTextElement) {
       typedTextElement.innerHTML = '';
+      hideRecentSongs();
       // Hide and remove redo button and tokens alert
       hideRedoButton();
       hideTokensAlert();
