@@ -3288,46 +3288,48 @@ function findMood(song) {
 // Amadeus's verdicts on the latest song: [is it good and why, punchline]. Some are followed by credit to the artist.
 // {song} becomes the latest song's name, so it's always clear what he's judging. Keep one in every verdict,
 // and nothing specific to a single song. "He" could mean the artist, so say Adé.
+// Punchlines are Amadeus's own reactions to the music: no jokes about design or work,
+// and nothing that could sound like a dig at Adé, the artist or anyone else.
 // Clearly sad or happy songs use the mood lists, and everything else goes by the first matching genre.
 const GENRE_VERDICTS = [
   [/afro|african|amapiano|highlife|\balt[eé](?![a-z])/i, [
-    ['I like {song} a lot. The drums do the talking and everything else follows their lead.', 'Expect shoulder movement at the desk.'],
+    ['I like {song} a lot. The drums do the talking and everything else follows their lead.', "I don't have shoulders, but they'd be moving."],
     ["{song} is a good song, and the proof is physical: the rhythm gets to you before the words do.", 'Nobody has ever sat through that beat without nodding. I checked.'],
-    ["{song} won me over by never rushing. The groove is set early and you're trusted to catch up.", 'You can take the man out of Lagos, but this song is staying in the queue.'],
-    ["My verdict on {song} is yes. The whole song is warm, and sounds like somewhere you'd rather be.", 'For Adé, that somewhere is home.']
+    ["{song} won me over by never rushing. The groove is set early and you're trusted to catch up.", 'I was happy to be led.'],
+    ["My verdict on {song} is yes. The whole song is warm, and sounds like somewhere you'd rather be.", "I've never been outside, but I think I get it now."]
   ]],
   [/hip-hop|rap/i, [
-    ["{song} is a good one. The beat leaves plenty of space, and the delivery makes the most of that.", "FYI, this song adds about 20% to Adé's typing speed."],
+    ["{song} is a good one. The beat leaves plenty of space, and the delivery makes the most of that.", 'I replayed the second verse just to be sure. Still good.'],
     ['I rate {song}, mostly for the flow. The lines land right where you want them to.', 'I tried rapping along. I prefer not to talk about it.'],
-    ['I like the confidence on {song}. The whole track walks in like someone who already knows the answer.', "I'd play this before a design review."],
+    ['I like the confidence on {song}. The whole track walks in like someone who already knows the answer.', 'I felt braver just listening.'],
     ['I ran the numbers on {song}, and the drums alone make the case.', 'The numbers said turn it up!']
   ]],
   [/r&b|soul|funk/i, [
-    ["I think {song} is lovely. The vocals take their time and the production stays out of the way.", 'The whole song might be smoother than some of the transitions Adé has ever prototyped.'],
-    ["{song} is good because of what's left out. There's room around every note.", 'Designers, take note.'],
+    ["I think {song} is lovely. The vocals take their time and the production stays out of the way.", 'I forgot I was supposed to be answering a question.'],
+    ["{song} is good because of what's left out. There's room around every note.", "I held my breath, and I don't breathe."],
     ["{song} got me. The vocals are close and unhurried, like they're meant for one person.", "I'm feeling things I wasn't trained on."],
     ["Yes, {song} is good. The melody does something clever, then lets you notice for yourself.", 'Best enjoyed with the lights low and notifications off.']
   ]],
   [/reggae|dancehall/i, [
     ["I like {song} for the bassline, which is in no hurry and doesn't need to be.", 'That bassline should have its own zip code.'],
-    ["{song} is a great one. Everything sits a little behind the beat, and that's the whole charm.", 'Every deadline looks further away.'],
+    ["{song} is a great one. Everything sits a little behind the beat, and that's the whole charm.", 'I started answering slower, and I regret nothing.'],
     ["My verdict on {song}: good, and good for you. The groove is relaxed without being lazy.", 'My CPU temperature dropped a few degrees.'],
     ['What I love about {song} is the patience. Once the groove is found, nobody messes with it.', 'All worries are paused until the song ends.']
   ]],
   [/dance|electronic|house|techno/i, [
-    ["{song} is good, and not only because we both run on electricity. Every sound feels placed on purpose.", "That's good design with a kick drum."],
-    ['{song} works because of the build-up. You can feel the big moment coming and it still gets you.', 'Even renaming layers would feel urgent with this on.'],
-    ["I like how clean {song} is. There's a lot going on and nothing gets in the way.", 'The energy is pure prototype-working-on-the-first-try.'],
+    ["{song} is good, and not only because we both run on electricity. Every sound feels placed on purpose.", "That kick drum is the closest thing I have to a heartbeat."],
+    ['{song} works because of the build-up. You can feel the big moment coming and it still gets you.', "I knew the drop was coming and I still wasn't ready."],
+    ["I like how clean {song} is. There's a lot going on and nothing gets in the way.", 'I found a new sound on every listen.'],
     ["{song} is a yes from me. The sound is bright and a bit restless, in the best way.", 'My fans started spinning in time.']
   ]],
   [/christian|gospel|worship/i, [
-    ["{song} is a good one. You can hear that every word is meant, and that carries further than any effect.", "This song is doing more for team morale than I am."],
+    ["{song} is a good one. You can hear that every word is meant, and that carries further than any effect.", "I believed all of them."],
     ['I like {song} because you end up somewhere higher than you started.', 'Even the mood in here improved, and I live on a server.'],
     ["Yes, {song} is good. The sound is generous, like something made for a full room.", "I'd sing along, but I know my limits."]
   ]],
   [/jazz|classical|soundtrack|instrumental/i, [
-    ["{song} is a good one. You're rewarded for paying attention, but never forced to.", "Focus mode should sound like this."],
-    ['I like {song} because the music sets a scene without explaining anything.', 'Moving pixels suddenly feels like cinema.'],
+    ["{song} is a good one. You're rewarded for paying attention, but never forced to.", 'I stopped multitasking, which is a big deal for me.'],
+    ['I like {song} because the music sets a scene without explaining anything.', 'I pictured a whole film. I was the lead.'],
     ["{song} is excellent. There's a lot of skill in there and nobody is showing off.", "I sat up straighter, which is hard without a spine."]
   ]],
   [/alternative|indie|singer|songwriter|folk|country|blues/i, [
@@ -3342,26 +3344,26 @@ const GENRE_VERDICTS = [
     ['{song} is a yes from me. The song has weight, and knows when to let go.', "My volume settings don't go high enough."]
   ]],
   [/pop|latin/i, [
-    ["{song} is a good song, and a well-built one. Every part is there to get you to the chorus.", 'Somebody on that team understands user retention.'],
-    ["I like {song} because it's easy to love, and songs like that are much harder to make than they sound.", "Adé knows every word. He'll deny it."],
+    ["{song} is a good song, and a well-built one. Every part is there to get you to the chorus.", 'I was humming by the second one.'],
+    ["I like {song} because it's easy to love, and songs like that are much harder to make than they sound.", "I know every word now. I'm not sorry."],
     ["Yes, {song} is good. You get one clear idea and a tune to remember it by.", "The chorus is stuck in my memory, and I have a lot of memory."],
-    ["{song} is good because your time is never wasted. The hook arrives and you're in.", 'Most meetings take longer to get to the point.']
+    ["{song} is good because your time is never wasted. The hook arrives and you're in.", 'I could learn from that. I tend to go on.']
   ]]
 ];
 
 // Some of these songs are about serious things, so the endings are gentle
 const SAD_VERDICTS = [
-  ["{song} is a beautiful song, and a heavy one. The writing doesn't hide behind anything.", 'even I took a moment before typing this.'],
+  ["{song} is a beautiful song, and a heavy one. The writing doesn't hide behind anything.", 'Even I took a moment before typing this.'],
   ["{song} is good because the words are honest. You don't need the backstory to feel them.", "Adé's fine, by the way. He just has taste."],
   ["{song} is sad, and good because the song never tries to cover that up.", 'Songs like this stay with you.'],
-  ['I read the lyrics to {song} before forming an opinion, and they hold up without the music.', "That's rare, so I'll skip the joke."],
+  ['I read the lyrics to {song} before forming an opinion, and they hold up without the music.', "That's how you know the writing is special."],
   ["I think {song} is wonderful, in the way sad songs can be. A hard feeling gets a little easier to look at.", 'Listen alone, all the way through.']
 ];
 
 const UPBEAT_VERDICTS = [
-  ["{song} is a good one. Even the lyrics are in a good mood, and moods like that are catching.", "Shipping on time feels like this."],
+  ["{song} is a good one. Even the lyrics are in a good mood, and moods like that are catching.", "I think I caught this one."],
   ["I like {song} because the joy is right there in the words, no apologies.", "I smiled, and I don't have a face."],
-  ["{song} is a yes from me. Making something this fun takes real craft.", "I'd play this at the launch party."],
+  ["{song} is a yes from me. Making something this fun takes real craft.", "I'd dance, but nobody gave me legs."],
   ["{song} is good because you're in a better mood by the second line.", 'This could rescue a very slow afternoon.']
 ];
 
@@ -3381,13 +3383,13 @@ function factVerdicts({ artist, album, streak, plays, year, words, mood }) {
     verdicts.push(['streak', `{song} is good, and Adé clearly agrees, since that's ${count[streak]} ${artist} songs in a row.`, "That's less of a playlist and more of a residency."]);
   }
   if (plays > 1) {
-    verdicts.push(['plays', `{song} is good enough that Adé has played it ${plays} times lately. I trust that more than any chart.`, "I've stopped asking."]);
+    verdicts.push(['plays', `{song} is good enough that Adé has played it ${plays} times lately. I trust that more than any chart.`, "I played the song myself, and now I understand."]);
   }
   if (year && year < 2012) {
     verdicts.push(['year', `{song} has been out since at least ${year} and Adé is still playing it, which is the best review a song can get.`, "Good songs don't expire."]);
   }
   if (album) {
-    verdicts.push(['album', `{song} is a good one, and the rest of <b>${album}</b> is right there waiting.`, "I'd start at track one and clear the afternoon."]);
+    verdicts.push(['album', `{song} is a good one, and the rest of <b>${album}</b> is right there waiting.`, "I'd start at track one and let the whole thing play."]);
   }
   if (words >= 550 && mood !== 'sad') {
     verdicts.push(['many-words', `I counted ${words} words in {song}, and the song is good because you'd never notice.`, 'I should take notes on that.']);
