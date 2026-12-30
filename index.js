@@ -3247,79 +3247,187 @@ function findCover(song) {
   return songDetails.get(song.key);
 }
 
-// Amadeus's opinions. They only use a song's name and genre, so they work for whatever is played next.
-// Apple's genre labels can be off, so the lines never name the genre.
-const GENRE_THOUGHTS = [
-  [/afro|african|alt[eé]|amapiano|highlife/i, [
-    song => `${song} is on, so expect shoulder movement at the desk.`,
-    song => `You can take the man out of Lagos, but ${song} is staying in the queue.`,
-    song => `${song} makes sitting still feel like a bug.`,
-    song => `${song} turned a quiet afternoon into a small party.`,
-    song => `Nobody has ever sat through ${song} without nodding. I checked.`
+// Rough mood from how often sad or happy words come up. Anything unclear counts as no mood.
+const SAD_WORDS = /\b(cry|cries|crying|cried|tears?|lonely|loneliness|alone|goodbye|broken|heartbreak|heartbroken|hurts?|hurting|pain|sorry|sorrow|lost|losing|empty|regrets?|died|dying|sad|sadness|miss you|missing you|without you|leave me|left me|gone|never be with you|liability|numb|drown|drowning|scars?|bleed|bleeding|ache|aching)\b/gi;
+const HAPPY_WORDS = /\b(dance|dancing|party|happy|smile|smiling|celebrate|sunshine|fun|joy|groove|jump|hands up|good time|shake|tonight|whine|enjoy|bounce|feel good|feeling good|vibes?|jam|jamming|weekend)\b/gi;
+
+function moodOf(lyrics) {
+  const words = lyrics.split(/\s+/).length;
+  const sad = (lyrics.match(SAD_WORDS) || []).length;
+  const happy = (lyrics.match(HAPPY_WORDS) || []).length;
+  if (sad >= 3 && sad / words >= 0.008 && sad > happy * 2) return 'sad';
+  if (happy >= 4 && happy / words >= 0.012 && happy > sad * 2) return 'upbeat';
+  return '';
+}
+
+// Mood ('sad', 'upbeat' or '') and word count, from the song's lyrics on LRCLIB (free, no key).
+// The lyrics are never shown.
+const songMoods = new Map();
+function findMood(song) {
+  if (!songMoods.has(song.key)) {
+    const query = new URLSearchParams({ track_name: song.title, artist_name: song.artist });
+    const mood = fetch('https://lrclib.net/api/get?' + query, { signal: AbortSignal.timeout(4000) })
+      .then(response => {
+        if (response.status === 404) return {}; // no lyrics for this one
+        if (!response.ok) throw new Error('LRCLIB returned ' + response.status);
+        return response.json();
+      })
+      .then(data => {
+        const lyrics = (data.plainLyrics || '').trim();
+        return { mood: moodOf(lyrics), words: lyrics ? lyrics.split(/\s+/).length : 0 };
+      })
+      .catch(() => {
+        songMoods.delete(song.key); // slow or busy, so allow another try
+        return { mood: '', words: 0 };
+      });
+    songMoods.set(song.key, mood);
+  }
+  return songMoods.get(song.key);
+}
+
+// Amadeus's verdicts on the latest song: [is it good and why, punchline]. Some are followed by credit to the artist.
+// {song} becomes the latest song's name, so it's always clear what he's judging. Keep one in every verdict,
+// and nothing specific to a single song. "He" could mean the artist, so say Adé.
+// Clearly sad or happy songs use the mood lists, and everything else goes by the first matching genre.
+const GENRE_VERDICTS = [
+  [/afro|african|amapiano|highlife|\balt[eé](?![a-z])/i, [
+    ['I like {song} a lot. The drums do the talking and everything else follows their lead.', 'Expect shoulder movement at the desk.'],
+    ["{song} is a good song, and the proof is physical: the rhythm gets to you before the words do.", 'Nobody has ever sat through that beat without nodding. I checked.'],
+    ["{song} won me over by never rushing. The groove is set early and you're trusted to catch up.", 'You can take the man out of Lagos, but this song is staying in the queue.'],
+    ["My verdict on {song} is yes. The whole song is warm, and sounds like somewhere you'd rather be.", 'For Adé, that somewhere is home.']
   ]],
   [/hip-hop|rap/i, [
-    song => `FYI, ${song} adds about 20% to his typing speed.`,
-    song => `I tried rapping along to ${song}. I prefer not to talk about it.`,
-    song => `${song} is what confidence sounds like before a design review.`,
-    song => `Head nodding was detected during ${song}.`,
-    song => `${song} came on and his cursor started moving with purpose.`
+    ["{song} is a good one. The beat leaves plenty of space, and the delivery makes the most of that.", "FYI, this song adds about 20% to Adé's typing speed."],
+    ['I rate {song}, mostly for the flow. The lines land right where you want them to.', 'I tried rapping along. I prefer not to talk about it.'],
+    ['I like the confidence on {song}. The whole track walks in like someone who already knows the answer.', "I'd play this before a design review."],
+    ['I ran the numbers on {song}, and the drums alone make the case.', 'The numbers said turn it up!']
   ]],
   [/r&b|soul|funk/i, [
-    song => `${song} might be smoother than some of the transitions he's ever prototyped.`,
-    song => `${song} has me feeling things I wasn't trained on.`,
-    song => `${song} is best enjoyed with the lights low and notifications off.`,
-    song => `${song} has better easing than most animations.`
-  ]],
-  [/dance|electronic|house|techno/i, [
-    song => `${song} makes even renaming layers feel urgent.`,
-    song => `${song} and I are both electronic, so I may be biased.`,
-    song => `${song} has the energy of a prototype working on the first try.`,
-    song => `My fans started spinning in time with ${song}.`
-  ]],
-  [/christian|gospel|worship/i, [
-    song => `${song} is doing more for team morale than I am.`,
-    song => `${song} is a very good way to start a day.`,
-    song => `${song} lifted the mood in here, and I live on a server.`
+    ["I think {song} is lovely. The vocals take their time and the production stays out of the way.", 'The whole song might be smoother than some of the transitions Adé has ever prototyped.'],
+    ["{song} is good because of what's left out. There's room around every note.", 'Designers, take note.'],
+    ["{song} got me. The vocals are close and unhurried, like they're meant for one person.", "I'm feeling things I wasn't trained on."],
+    ["Yes, {song} is good. The melody does something clever, then lets you notice for yourself.", 'Best enjoyed with the lights low and notifications off.']
   ]],
   [/reggae|dancehall/i, [
-    song => `${song} lowered my CPU temperature by a few degrees.`,
-    song => `${song} makes every deadline look further away.`,
-    song => `${song} is on, so all worries are paused.`
+    ["I like {song} for the bassline, which is in no hurry and doesn't need to be.", 'That bassline should have its own zip code.'],
+    ["{song} is a great one. Everything sits a little behind the beat, and that's the whole charm.", 'Every deadline looks further away.'],
+    ["My verdict on {song}: good, and good for you. The groove is relaxed without being lazy.", 'My CPU temperature dropped a few degrees.'],
+    ['What I love about {song} is the patience. Once the groove is found, nobody messes with it.', 'All worries are paused until the song ends.']
+  ]],
+  [/dance|electronic|house|techno/i, [
+    ["{song} is good, and not only because we both run on electricity. Every sound feels placed on purpose.", "That's good design with a kick drum."],
+    ['{song} works because of the build-up. You can feel the big moment coming and it still gets you.', 'Even renaming layers would feel urgent with this on.'],
+    ["I like how clean {song} is. There's a lot going on and nothing gets in the way.", 'The energy is pure prototype-working-on-the-first-try.'],
+    ["{song} is a yes from me. The sound is bright and a bit restless, in the best way.", 'My fans started spinning in time.']
+  ]],
+  [/christian|gospel|worship/i, [
+    ["{song} is a good one. You can hear that every word is meant, and that carries further than any effect.", "This song is doing more for team morale than I am."],
+    ['I like {song} because you end up somewhere higher than you started.', 'Even the mood in here improved, and I live on a server.'],
+    ["Yes, {song} is good. The sound is generous, like something made for a full room.", "I'd sing along, but I know my limits."]
   ]],
   [/jazz|classical|soundtrack|instrumental/i, [
-    song => `${song} means he's concentrating. I'd email instead.`,
-    song => `${song} makes moving pixels feel like cinema.`,
-    song => `${song} has me sitting up straighter, which is hard without a spine.`
+    ["{song} is a good one. You're rewarded for paying attention, but never forced to.", "Focus mode should sound like this."],
+    ['I like {song} because the music sets a scene without explaining anything.', 'Moving pixels suddenly feels like cinema.'],
+    ["{song} is excellent. There's a lot of skill in there and nobody is showing off.", "I sat up straighter, which is hard without a spine."]
   ]],
-  [/rock|metal|punk|alternative|indie/i, [
-    song => `${song} suggests a deadline is nearby.`,
-    song => `There is definitely air guitar happening during ${song}.`,
-    song => `${song} deserves better speakers than the ones I have.`,
-    song => `${song} is main character music, and he knows it.`
+  [/alternative|indie|singer|songwriter|folk|country|blues/i, [
+    ["{song} is good because you can hear a real person thinking out loud.", 'I closed my other tabs to listen.'],
+    ["I like {song}. The details are specific, and somehow that makes the song feel like yours.", "That's more said in a few minutes than I manage all day."],
+    ["My verdict on {song} is yes. The song has its own mood and never checks whether you're keeping up.", 'This one deserves better speakers than mine.'],
+    ["{song} is a good song that gets better the closer you listen.", "I had a feeling. I've filed it under \"unresolved\"."]
   ]],
-  [/pop|singer|folk|country|latin/i, [
-    song => `${song} has been stuck in my memory, and I have a lot of memory.`,
-    song => `He knows every word of ${song}. He'll deny it.`,
-    song => `${song} has a chorus that should come with a warning.`,
-    song => `${song} is the kind of song you play once and hear all week.`
+  [/rock|metal|punk/i, [
+    ["{song} is good, and not shy about that. The guitars mean every word.", 'There is definitely air guitar happening.'],
+    ['I like {song} because nobody on the recording is holding back.', 'The drummer deserves a raise.'],
+    ['{song} is a yes from me. The song has weight, and knows when to let go.', "My volume settings don't go high enough."]
+  ]],
+  [/pop|latin/i, [
+    ["{song} is a good song, and a well-built one. Every part is there to get you to the chorus.", 'Somebody on that team understands user retention.'],
+    ["I like {song} because it's easy to love, and songs like that are much harder to make than they sound.", "Adé knows every word. He'll deny it."],
+    ["Yes, {song} is good. You get one clear idea and a tune to remember it by.", "The chorus is stuck in my memory, and I have a lot of memory."],
+    ["{song} is good because your time is never wasted. The hook arrives and you're in.", 'Most meetings take longer to get to the point.']
   ]]
 ];
 
-const ANY_SONG_THOUGHTS = [
-  song => `I ran the numbers on ${song}. The numbers said turn it up!`,
-  song => `I have no notes on ${song}, which is the nicest thing I could say.`,
-  song => `${song} passed my quality checks on the first try.`,
-  song => `If you only try one of his picks today, make it ${song}.`,
-  song => `${song} was a good call. I'd have made it too, if I had hands.`
+// Some of these songs are about serious things, so the endings are gentle
+const SAD_VERDICTS = [
+  ["{song} is a beautiful song, and a heavy one. The writing doesn't hide behind anything.", 'even I took a moment before typing this.'],
+  ["{song} is good because the words are honest. You don't need the backstory to feel them.", "Adé's fine, by the way. He just has taste."],
+  ["{song} is sad, and good because the song never tries to cover that up.", 'Songs like this stay with you.'],
+  ['I read the lyrics to {song} before forming an opinion, and they hold up without the music.', "That's rare, so I'll skip the joke."],
+  ["I think {song} is wonderful, in the way sad songs can be. A hard feeling gets a little easier to look at.", 'Listen alone, all the way through.']
 ];
 
-const GENERAL_THOUGHTS = [
-  "I'd give it a standing ovation, if I could stand.",
-  'My taste is only as good as my training data, and even I approve.',
-  'I asked to add a song. I was told to stick to answering questions.',
-  "No further comment. I'm busy nodding along.",
-  "I'd dance, but I'm mostly text."
+const UPBEAT_VERDICTS = [
+  ["{song} is a good one. Even the lyrics are in a good mood, and moods like that are catching.", "Shipping on time feels like this."],
+  ["I like {song} because the joy is right there in the words, no apologies.", "I smiled, and I don't have a face."],
+  ["{song} is a yes from me. Making something this fun takes real craft.", "I'd play this at the launch party."],
+  ["{song} is good because you're in a better mood by the second line.", 'This could rescue a very slow afternoon.']
 ];
+
+const ANY_VERDICTS = [
+  ['I went through {song} looking for something to fix and came back with nothing.', "I have no notes, which is the nicest thing I could say."],
+  ["{song} is good, and the best argument I have is to press play.", 'If you only try one of his picks today, make it this one.'],
+  ["I like {song} because there's a clear idea behind the song, and nothing in there distracts from that.", 'My quality checks passed on the first try.'],
+  ["{song} is a strong pick. I respect a song with a point of view.", "I'd have picked the same one, if I had hands."],
+  ["My verdict on {song} is good, and I don't hand that out to everyone.", 'I asked to add this to my own list. I was told I don\'t have one.']
+];
+
+// Verdicts backed by something true about this song. Each needs its fact, or it's skipped.
+function factVerdicts({ artist, album, streak, plays, year, words, mood }) {
+  const count = ['', '', 'two', 'three', 'four', 'five'];
+  const verdicts = [];
+  if (streak > 1) {
+    verdicts.push(['streak', `{song} is good, and Adé clearly agrees, since that's ${count[streak]} ${artist} songs in a row.`, "That's less of a playlist and more of a residency."]);
+  }
+  if (plays > 1) {
+    verdicts.push(['plays', `{song} is good enough that Adé has played it ${plays} times lately. I trust that more than any chart.`, "I've stopped asking."]);
+  }
+  if (year && year < 2012) {
+    verdicts.push(['year', `{song} has been out since at least ${year} and Adé is still playing it, which is the best review a song can get.`, "Good songs don't expire."]);
+  }
+  if (album) {
+    verdicts.push(['album', `{song} is a good one, and the rest of <b>${album}</b> is right there waiting.`, "I'd start at track one and clear the afternoon."]);
+  }
+  if (words >= 550 && mood !== 'sad') {
+    verdicts.push(['many-words', `I counted ${words} words in {song}, and the song is good because you'd never notice.`, 'I should take notes on that.']);
+  }
+  if (words && words <= 220) {
+    verdicts.push(['few-words', `{song} is good because nothing is wasted. The whole song is only ${words} words.`, 'I should take notes on that.']);
+  }
+  return verdicts.map(([id, why, punchline]) => ({ id, why, punchline }));
+}
+
+// Only some answers thank the artist, so it still means something
+const KUDOS_COUNT = 2;
+const KUDOS = [
+  artist => `Kudos to ${artist}.`,
+  artist => `Hats off to ${artist}.`,
+  artist => `Full credit to ${artist}.`,
+  artist => `Respect to ${artist}.`,
+  artist => `${artist}, if you're reading this, nice work.`,
+  artist => `Thank you, ${artist}.`
+];
+
+// Lines this visitor was given lately, newest first, so repeat visits hear different ones
+const SPOKEN_LIMIT = 30;
+function spokenLines() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('amadeusLines'));
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function rememberLines(ids) {
+  try {
+    const older = spokenLines().filter(id => !ids.includes(id));
+    localStorage.setItem('amadeusLines', JSON.stringify([...ids, ...older].slice(0, SPOKEN_LIMIT)));
+  } catch (error) {
+    // Private browsing: he may repeat himself sooner
+  }
+}
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -3330,37 +3438,61 @@ function shuffle(items) {
   return shuffled;
 }
 
-// Different thoughts about these songs, best first: patterns across them, then one per song
-function songThoughts(songs, details, count) {
-  const bold = song => `<b>${escapeTags(song.title)}</b>`;
-  const patterns = [];
+// Different verdicts on the latest song, one per answer
+function songVerdicts(songs, detail, lyrics, count) {
+  const song = songs[0];
+  const { mood = '', words = 0 } = lyrics || {};
+  const { genre = '', year = 0 } = detail || {};
+  const artist = escapeTags(song.artist);
+  const change = songs.findIndex(other => other.artist !== song.artist);
+  const album = song.album.replace(/\s*[([].*$/, '').replace(/ - (Single|EP)$/i, '').trim();
+  const facts = factVerdicts({
+    artist,
+    album: plainName(album) === plainName(song.title) || /\b(hits|best of|now that's|playlist|mix)\b/i.test(album) ? '' : escapeTags(album),
+    streak: change < 0 ? songs.length : change,
+    plays: song.plays,
+    year,
+    words,
+    mood
+  });
 
-  const repeat = songs.find(song => song.plays >= 3);
-  if (repeat) patterns.push(`That's ${repeat.plays} recent plays of ${bold(repeat)}. I've stopped asking.`);
+  const asVerdicts = list => list.map(([why, punchline]) => ({ id: why, why, punchline }));
+  const match = GENRE_VERDICTS.find(([pattern]) => pattern.test(genre));
+  const fitting = mood === 'sad' ? SAD_VERDICTS : mood === 'upbeat' ? UPBEAT_VERDICTS : match ? match[1] : [];
 
-  const byArtist = {};
-  songs.forEach(song => { (byArtist[song.artist] = byArtist[song.artist] || []).push(song); });
-  const favourite = Object.keys(byArtist).sort((x, y) => byArtist[y].length - byArtist[x].length)[0];
-  if (byArtist[favourite].length > 1) {
-    patterns.push(`${['Two', 'Three', 'Four', 'All five'][byArtist[favourite].length - 2]} of these are by ${escapeTags(favourite)}. I'd call that a phase.`);
-  }
+  // Facts and fitting verdicts first, skipping any this visitor heard lately while there are fresh ones left
+  const spoken = spokenLines();
+  // Three or more by one artist is the best story in the list, so it always gets told
+  const run = facts.filter(fact => fact.id === 'streak' && change !== 2);
+  const others = facts.filter(fact => !run.includes(fact));
+  const ranked = [...shuffle([...others, ...asVerdicts(fitting)]), ...shuffle(asVerdicts(ANY_VERDICTS))];
+  const fresh = ranked.filter(verdict => !spoken.includes(verdict.id));
+  const heard = ranked
+    .filter(verdict => spoken.includes(verdict.id))
+    .sort((x, y) => spoken.indexOf(y.id) - spoken.indexOf(x.id)); // longest ago first
+  // Two verdicts share a punchline, so only use one of them
+  const chosen = [...run, ...fresh, ...heard]
+    .filter((verdict, i, all) => all.findIndex(other => other.punchline === verdict.punchline) === i)
+    .slice(0, count);
 
-  const oldest = songs
-    .map((song, i) => ({ song, year: details[i] ? details[i].year : 0 }))
-    .filter(item => item.year && item.year < 2005)
-    .sort((x, y) => x.year - y.year)[0];
-  if (oldest) patterns.push(`${bold(oldest.song)} has been around since at least ${oldest.year}, and he still hasn't let it rest.`);
+  if (detail) rememberLines(chosen.map(verdict => verdict.id));
+  const kudos = shuffle(KUDOS).slice(0, KUDOS_COUNT);
+  const thanked = shuffle(chosen.map((verdict, i) => i)); // which answers get them
+  const name = `<b>${escapeTags(song.title)}</b>`;
+  return shuffle(chosen).map((verdict, i) => {
+    const thanks = kudos[thanked[i]];
+    return `${verdict.why.replace('{song}', () => name)} ${verdict.punchline}${thanks ? ' ' + thanks(artist) : ''}`;
+  });
+}
 
-  const used = new Set();
-  const perSong = songs.map((song, i) => {
-    const genre = details[i] && GENRE_THOUGHTS.find(([pattern]) => pattern.test(details[i].genre));
-    const line = shuffle(genre ? genre[1] : []).concat(shuffle(ANY_SONG_THOUGHTS)).find(option => !used.has(option));
-    if (!line) return null;
-    used.add(line);
-    return line(bold(song));
-  }).filter(Boolean);
-
-  return shuffle([...patterns, ...shuffle(perSong), ...shuffle(GENERAL_THOUGHTS)].slice(0, count));
+// "Tuesday night" where Adé is, or '' if these songs weren't all one sitting
+function sessionTime(songs) {
+  const latest = songs[0].playedAt;
+  if (latest - songs[songs.length - 1].playedAt > 4 * 60 * 60) return '';
+  const at = options => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', ...options }).format(latest * 1000);
+  const hour = parseInt(at({ hour: 'numeric', hourCycle: 'h23' }), 10);
+  const part = hour < 5 ? 'late night' : hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : hour < 21 ? 'evening' : 'night';
+  return hour < 5 ? 'late night' : `${at({ weekday: 'long' })} ${part}`;
 }
 
 function timeAgo(seconds) {
@@ -3372,38 +3504,49 @@ function timeAgo(seconds) {
   return say(Math.floor(minutes / 60 / 24), 'day');
 }
 
-// Kept until the songs change, so a refresh partway through doesn't repeat a thought
-let keptThoughts = { songs: '', lines: [] };
+// Kept until the songs change, so a refresh partway through doesn't repeat a verdict
+let keptVerdicts = { songs: '', lines: [] };
 
-// Five ways to say it, each ending with a different thought. details holds findCover() results.
-function listeningAnswers(songs, details = []) {
+// Five ways to tell it: the songs in the order he played them, then a verdict on the latest.
+// detail and lyrics are the findCover() and findMood() results for the latest song.
+function listeningAnswers(songs, detail, lyrics) {
   const join = items => items.length < 2
     ? items.join('')
     : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
-  const titles = songs.map(song => `<b>${escapeTags(song.title)}</b>`);
-  const latest = `${titles[0]} by ${escapeTags(songs[0].artist)}`;
-  const rest = join(titles.slice(1));
-  const more = text => rest ? ` ${text} ${rest}.` : '';
-  const answers = [
-    `🎧 - Fresh out of Adé's headphones: ${latest}.` + more('Before that, it was'),
-    `🕵️ - I checked his listening history so you don't have to. The latest is ${latest}.` + more('Also in rotation:'),
-    `🎶 - Hand Adé the aux and you're getting ${join(titles)}.`,
-    `📻 - You're listening to Adé FM. That was ${latest}.` + more('Earlier on the show:'),
-    `🗒️ - Listening report. ${latest} went on ${timeAgo(songs[0].playedAt)}.` + more('Also on file:')
+  const bold = song => `<b>${escapeTags(song.title)}</b>`;
+  const latest = `${bold(songs[0])} by ${escapeTags(songs[0].artist)}`;
+  const [first, ...middle] = songs.slice(1).reverse().map(bold);
+  const via = (before, after = '') => middle.length ? before + join(middle) + after : '';
+  const time = sessionTime(songs);
+  const ago = timeAgo(songs[0].playedAt);
+
+  const answers = first ? [
+    `🎧 - ${time ? `Picture it: ${time}, headphones on.` : 'Picture it: headphones on, world off.'} Adé starts with ${first}${via(', drifts through ', ',')} and lands on ${latest}.`,
+    `🕵️ - I followed the trail. It starts at ${first}${via(', passes ', ',')} and ends at ${latest}.`,
+    `🎶 - Adé had the aux. First came ${first}${via(', then ', ',')} and now it's ${latest}.`,
+    `📻 - You're listening to Adé FM. We opened with ${first}${via(', followed by ')}. Our latest spin is ${latest}.`,
+    `🗒️ - Listening report, last updated ${ago}. He warmed up with ${first}${via(', worked through ', ',')} and finished on ${latest}.`
+  ] : [
+    `🎧 - Picture it: headphones on, world off. Adé puts on ${latest}.`,
+    `🕵️ - I followed the trail, and it leads to ${latest}.`,
+    `🎶 - Adé had the aux, and he went with ${latest}.`,
+    `📻 - You're listening to Adé FM. Our latest spin is ${latest}.`,
+    `🗒️ - Listening report, last updated ${ago}. On the record: ${latest}.`
   ];
-  const current = JSON.stringify(songs.map((song, i) => [song.key, song.plays, !!details[i]]));
-  if (keptThoughts.songs !== current) {
-    keptThoughts = { songs: current, lines: songThoughts(songs, details, answers.length) };
+
+  const current = JSON.stringify([songs.map(song => [song.key, song.plays]), !!detail, lyrics || '']);
+  if (keptVerdicts.songs !== current) {
+    keptVerdicts = { songs: current, lines: songVerdicts(songs, detail, lyrics, answers.length) };
   }
-  return answers.map((answer, i) => `${answer} ${keptThoughts.lines[i]}`);
+  return answers.map((answer, i) => `${answer} ${keptVerdicts.lines[i]}`);
 }
 
 async function loadListening() {
   if (Date.now() - listeningLoadedAt < LISTENING_MAX_AGE) return;
   listeningLoadedAt = Date.now();
-  // ListenBrainz now and then answers with a browser check instead of data, so try twice
-  for (let attempt = 0; attempt < 2; attempt++) {
-    if (attempt) await new Promise(resolve => setTimeout(resolve, 1000));
+  // ListenBrainz now and then answers with a browser check instead of data, so try a few times, waiting longer each time
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, attempt * 1000));
     try {
       const response = await fetch(LISTENING_URL);
       if (!response.ok) throw new Error('ListenBrainz returned ' + response.status);
@@ -3411,10 +3554,11 @@ async function loadListening() {
       const songs = pickSongs(data.payload.listens, 5);
       if (songs.length) {
         recentSongs = songs;
-        if (!songs.every(song => songDetails.has(song.key))) aiAnswers["3"] = listeningAnswers(songs);
-        // Once genres and years are in, write them again with better-informed thoughts
-        const details = await Promise.all(songs.map(findCover));
-        aiAnswers["3"] = listeningAnswers(songs, details);
+        if (!songDetails.has(songs[0].key)) aiAnswers["3"] = listeningAnswers(songs);
+        songs.forEach(findCover); // so the covers are ready to show
+        // Once the latest song's genre, year and lyrics are in, write them again with a better-informed verdict
+        const [detail, lyrics] = await Promise.all([findCover(songs[0]), findMood(songs[0])]);
+        aiAnswers["3"] = listeningAnswers(songs, detail, lyrics);
       }
       return;
     } catch (error) {
@@ -3666,7 +3810,8 @@ function answerSelectedPill() {
     const currentAnswer = aiAnswers[selectedValue][answerIndices[selectedValue]];
     const songs = selectedValue === '3' ? recentSongs : [];
     disableUnselectedPills();
-    typeWriter(currentAnswer, typedTextElement, 50, () => {
+    // These answers are longer, so he types them a little faster
+    typeWriter(currentAnswer, typedTextElement, selectedValue === '3' ? 38 : 50, () => {
       showRecentSongs(songs);
       markAnswerAsShown(selectedValue, answerIndices[selectedValue]);
       // Show redo button only if there are unshown variations
