@@ -140,16 +140,24 @@ document.addEventListener('DOMContentLoaded', function() {
     if (toolbar.classList.contains('open')) {
       closeMenuWithAnimation();
     } else {
-      toolbar.classList.remove('closing'); // Clear any pending closing state
+      toolbar.classList.remove('closing', 'leaving'); // Clear any pending closing state
       toolbar.classList.add('open');
     }
   });
 
   // Close menu when a toolbar option is clicked (on mobile)
   buttons.forEach(btn => {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function(event) {
       if (window.innerWidth <= 600) {
+        const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+        const leaving = toolbar.classList.contains('open') && btn.href && !newTab;
+        // Let the menu and dimmed background clear before changing page, or they cut out mid-fade and look like a flash
+        if (leaving) toolbar.classList.add('leaving');
         closeMenuWithAnimation();
+        if (leaving) {
+          event.preventDefault();
+          setTimeout(() => { window.location.href = btn.href; }, 220);
+        }
       }
     });
   });

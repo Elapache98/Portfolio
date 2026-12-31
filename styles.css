@@ -413,7 +413,7 @@ transition: box-shadow .25s;
     align-items: center;
     justify-content: center;
     margin: 28px 0 28px 0;
-    color: #947b57;
+    color: #7a6443;
     font-size: 14px;
     font-weight: 300;
     letter-spacing: 1px;
@@ -1705,7 +1705,7 @@ img[src*="easter egg.webp"] {
   align-items: center;
   padding: 8px 12px;
   background: rgba(148, 123, 87, 0.1);
-  color: #947b57;
+  color: #7a6443;
   border: 1px solid rgba(148, 123, 87, 0.2);
   border-radius: 16px;
   font-size: 10px;
@@ -2513,7 +2513,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -2631,7 +2631,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -2773,7 +2773,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -2865,7 +2865,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -2890,7 +2890,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -2943,7 +2943,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -3416,13 +3416,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -4267,7 +4267,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -4385,7 +4385,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -4527,7 +4527,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -4589,7 +4589,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -4614,7 +4614,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -4667,7 +4667,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -5138,13 +5138,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -5989,7 +5989,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -6107,7 +6107,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -6249,7 +6249,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -6311,7 +6311,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -6336,7 +6336,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -6389,7 +6389,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -6860,13 +6860,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -7711,7 +7711,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -7829,7 +7829,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -7971,7 +7971,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -8033,7 +8033,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -8058,7 +8058,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -8111,7 +8111,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -8582,13 +8582,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -9433,7 +9433,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -9551,7 +9551,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -9693,7 +9693,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -9755,7 +9755,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -9780,7 +9780,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -9833,7 +9833,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -10304,13 +10304,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -11155,7 +11155,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -11273,7 +11273,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -11415,7 +11415,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -11477,7 +11477,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -11502,7 +11502,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -11555,7 +11555,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -12026,13 +12026,13 @@ html {
 
 
 #typedText a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   cursor: pointer;
 }
 
 #typedText a:hover {
-  color: #7a6548;
+  color: #5b4b34;
   text-decoration: none;
 }
 
@@ -12877,7 +12877,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 
 .email-copy-btn:hover {
   background-color: rgba(148, 123, 87, 0.065);
-  color: #947b57;
+  color: #7a6443;
 }
 
 .copy-icon {
@@ -12995,7 +12995,7 @@ body:has(.password-gate:not([style*="display: none"])) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #947b57;
+  color: #7a6443;
   font-size: 14px;
   line-height: 1.4;
   margin-top: 8px;
@@ -13137,7 +13137,7 @@ body:has(.password-gate:not([style*="display: none"])) {
 }
 
 .password-footer a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -13199,7 +13199,7 @@ html {
 
 .toc-link:hover {
   background: rgba(148, 123, 87, 0.05);
-  color: #947b57;
+  color: #7a6443;
   border-left-color: #947b57;
 }
 
@@ -13224,7 +13224,7 @@ html {
 }
 
 .breadcrumb a {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -13277,7 +13277,7 @@ html {
 }
 
 .inline-link {
-  color: #947b57;
+  color: #7a6443;
   text-decoration: none;
 }
 
@@ -13533,11 +13533,12 @@ html {
 .thought-card {
   background: #fff;
   border: 1px solid #e9ecef;
-  border-radius: 16px;
-  padding: 32px;
+  /* Corners and padding match the Work cards (.project-content), with a little more padding on desktop */
+  border-radius: 24px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -13614,7 +13615,7 @@ html {
   align-items: center;
   padding: 8px 12px;
   background: rgba(148, 123, 87, 0.1);
-  color: #947b57;
+  color: #7a6443;
   border: 1px solid rgba(148, 123, 87, 0.2);
   border-radius: 16px;
   font-size: 10px;
@@ -13657,7 +13658,7 @@ html {
   background: none;
   border: none;
   font-size: 14px;
-  color: #947b57;
+  color: #7a6443; /* 5.6:1 on white; the lighter tan (#947b57) falls short of 4.5:1 */
   cursor: pointer;
   padding: 0;
   border-radius: 0;
@@ -13695,6 +13696,11 @@ html {
   vertical-align: baseline;
   font-size: 16px;
   font-weight: 500;
+}
+
+/* Keeps "see more" on the same line as the last word */
+.see-more-end {
+  white-space: nowrap;
 }
 
 /* Thought Modal Styles */
@@ -14233,7 +14239,7 @@ html {
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
-    padding: 24px;
+    padding: 16px;
   }
 
   .thought-card-body {
@@ -14752,7 +14758,7 @@ html {
   margin-left: 0;
   font-size: 15px;
   line-height: inherit;
-  color: #947b57;
+  color: #7a6443;
   text-decoration: underline;
   text-underline-offset: 2px;
   white-space: nowrap;
@@ -15330,7 +15336,7 @@ body.article-page.case-study-enter {
   overflow: hidden;
   border-radius: 6px;
   background: rgba(148, 123, 87, 0.12);
-  color: #947b57;
+  color: #7a6443;
   font-size: 18px;
 }
 
@@ -15406,6 +15412,10 @@ body.article-page.case-study-enter {
     transform: var(--sheet-closed);
   }
 
+  #thoughtModal .thought-body-full p {
+    font-size: 16px;
+  }
+
   .thought-modal-content::before {
     content: "";
     display: block;
@@ -15459,17 +15469,28 @@ body.article-page.case-study-enter {
     transform: var(--sheet-closed);
   }
 
+  /* Changing page: the sheet gets out of the way before the next page arrives */
+  .floating-toolbar.leaving:not(.open) .toolbar-options {
+    transition: transform 0.2s ease-in;
+  }
+
   .toolbar-scrim {
     display: block;
     z-index: 999;
     background: rgba(30, 34, 45, 0.45);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.2s ease; /* clears before the menu links change page (see index.js) */
   }
 
   body:has(.floating-toolbar.open) .toolbar-scrim {
     opacity: 1;
     pointer-events: auto;
+    transition-duration: 0.4s;
   }
+}
+
+/* Holds the picture's place on the Thoughts cards, so there's no white gap while it loads */
+.thought-card-media img {
+  background: #f1f0ec;
 }
