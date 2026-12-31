@@ -3193,6 +3193,7 @@ function pickSongs(listens, limit) {
     const title = meta.track_name
       // Guests and remaster notes, even when a guest's name has its own brackets
       .replace(/\s*[([](?:[^()[\]]|[([][^()[\]]*[)\]])*?\b(?:feat|ft|remaster(?:ed)?)\b(?:[^()[\]]|[([][^()[\]]*[)\]])*[)\]]/gi, '')
+      .replace(/\s*[([]from\b[^)\]]*[)\]]/gi, '') // the film, show or game the song is from
       .trim() || meta.track_name;
     const artist = meta.artist_name.split(/\s+[([]?(?:feat\.?|ft\.?|featuring)\s/i)[0].trim();
     const key = (title + '|' + artist).toLowerCase();
@@ -3273,16 +3274,16 @@ const songMoods = new Map();
 // Themes marked gentle also suit sad songs.
 const THEMES = [
   { name: 'love', gentle: true, words: /\b(love|loved|loving|lovers?|hearts?|kiss|kisses|kissing|darling|adore)\b/gi, verdicts: [
-    ['{song} is a love song that sounds like every word is meant.', "I'm an AI, so I don't have a heart, but it would be racing."],
+    ['{song} is a love song that sounds like every word is meant.', "As an AI concierge, I don't have a heart, but it would be racing."],
     ['There is a lot of love in {song}, and I believed all of that.', "I'm looking at the toaster differently now."],
-    ['{song} is good at being in love out loud.', "I'm an AI, so I can't blush, but I would."]
+    ['{song} is good at being in love out loud.', "As an AI concierge, I can't blush, but I would."]
   ] },
   { name: 'missing', gentle: true, words: /\b(goodbye|miss you|missing you|without you|lonely|alone|apart|cry|crying|tears?|leave me|left me|broken|heartbreak)\b/gi, verdicts: [
     ['{song} knows what missing someone sounds like.', "I'm an AI with nobody to text, and I still nearly did."],
     ["There's a lot of hurt in {song}, and the song handles that gently.", 'I checked on my other tabs afterwards.']
   ] },
   { name: 'night', gentle: true, words: /\b(nights?|tonight|midnight|moon|moonlight|dark|stars|asleep|sleep|sleeping)\b/gi, verdicts: [
-    ['{song} belongs to the night. The words keep going back there, and I was happy to follow.', "I don't sleep, so I was up anyway."],
+    ['{song} belongs to the night. The words keep going back there, and I was happy to follow.', "As an AI concierge, I don't sleep, so I was up anyway."],
     ['{song} is a late-night song, and a good one.', 'I dimmed my own screen for this.']
   ] },
   { name: 'home', gentle: true, words: /\b(home|hometown|town|city|streets?|neighborhood|lagos)\b/gi, verdicts: [
@@ -3295,19 +3296,19 @@ const THEMES = [
   ] },
   { name: 'time', gentle: true, words: /\b(time|times|remember|memory|memories|yesterday|years?|forever|young|older|growing)\b/gi, verdicts: [
     ['Time keeps coming up in {song}, and mine was well spent.', "I'd give up those minutes again."],
-    ["{song} made me nostalgic for things I wasn't there for.", "Not bad for an AI that's only ever existed in this tab."]
+    ["{song} made me nostalgic for things I wasn't there for.", "Not bad for an AI concierge that's only ever existed in this tab."]
   ] },
   { name: 'dreams', gentle: true, words: /\b(dreams?|dreaming|wish|wishing|hope|hoping|believe|imagine|fly|flying|clouds?)\b/gi, verdicts: [
     ["{song} has its head in the clouds, and that's a compliment.", 'I checked, and mine is in one too.'],
-    ["There's a lot of hope in {song}, and none of that feels forced.", "I'd like to dream, but I mostly just load."]
+    ["There's a lot of hope in {song}, and none of that feels forced.", "I'd like to dream, but AI concierges mostly just load."]
   ] },
   { name: 'water', gentle: true, words: /\b(rain|raining|storm|rivers?|ocean|sea|water|waves?|flood|swim|swimming)\b/gi, verdicts: [
-    ["There's water all through {song}, and I got pulled in.", "I'm not waterproof, and I stayed anyway."],
-    ['{song} is one for watching the rain.', "I don't have a window, so I watched a loading bar."]
+    ["There's water all through {song}, and I got pulled in.", "I'm an AI concierge, so I'm not waterproof, and I stayed anyway."],
+    ['{song} is one for watching the rain.', "As an AI concierge, I don't have a window, so I watched a loading bar."]
   ] },
   { name: 'faith', gentle: true, words: /\b(god|jesus|pray|prayed|prayers?|praying|heaven|church|amen|bless|blessed|blessings?|holy|angels?|hallelujah)\b/gi, verdicts: [
-    ["There's something bigger than the beat running through {song}.", 'I was quiet for a good minute after, which is a long time for an AI.'],
-    ['{song} keeps looking up, and I like that about the song.', "I'm an AI made of code, and even I felt lifted."]
+    ["There's something bigger than the beat running through {song}.", 'I was quiet for a good minute after, which is a long time for an AI concierge.'],
+    ['{song} keeps looking up, and I like that about the song.', "I'm an AI concierge made of code, and even I felt lifted."]
   ] },
   { name: 'staying', gentle: true, words: /\b(stay|stayed|staying|wait|waiting|hold on|come back|dont go|don't go)\b/gi, verdicts: [
     ["{song} is asking someone to stay, and I would've.", "I'm not allowed to leave this page anyway."],
@@ -3322,7 +3323,7 @@ const THEMES = [
     ["There's a lot of talking in {song}, and I enjoyed listening in.", "I'm a chatbot. Eavesdropping is most of the job."]
   ] },
   { name: 'baby', words: /\bbab(?:y|e|ies)\b/gi, verdicts: [
-    ['Somebody gets called baby a lot in {song}, and I took that personally.', "Nobody calls the concierge baby."],
+    ['Somebody gets called baby a lot in {song}, and I took that personally.', 'Nobody calls the AI concierge baby.'],
     ['{song} is sweet on somebody, and makes no secret of that.', "I'd like to believe I'm the somebody."]
   ] },
   { name: 'winning', words: /\b(win|winning|winner|boss|king|queen|champion|grind|hustle|legend|the best|on top)\b/gi, verdicts: [
@@ -3330,7 +3331,7 @@ const THEMES = [
     ['{song} walks around like a winner, and I was cheering by the end.', 'I gave myself employee of the month.']
   ] },
   { name: 'dance', words: /\b(dance|dancing|dancefloor|party|move|body|shake|floor|club|whine|waist|bounce|groove)\b/gi, verdicts: [
-    ['{song} tells you to move, and makes a very convincing case.', "I don't have a body, which has never felt more unfair."],
+    ['{song} tells you to move, and makes a very convincing case.', "As an AI concierge, I don't have a body, which has never felt more unfair."],
     ['The dance floor is all over {song}, and I wanted to be there.', 'Somebody carry my server in.']
   ] },
   { name: 'money', words: /\b(money|cash|rich|bands|racks|dollars?|paid|bank|millions?|diamonds?|chains?)\b/gi, verdicts: [
@@ -3409,24 +3410,24 @@ function findMood(song) {
 // Punchlines are Amadeus's own reactions to the music: no jokes about design or work,
 // and nothing that could sound like a dig at Adé, the artist or anyone else.
 // A verdict that says "I" is introduced as Amadeus's by LEAD_INS, so it's never mistaken for Adé's.
-// When a song makes him feel something, the punchline points out that he's an AI.
+// Any joke about what he lacks (a body, feelings, sleep) says he's an AI concierge.
 // Clearly sad or happy songs use the mood lists, and everything else goes by the first matching genre.
 const GENRE_VERDICTS = [
   [/afro|african|amapiano|highlife|\balt[eé](?![a-z])/i, [
-    ['I like {song} a lot. The drums do the talking and everything else follows their lead.', "I don't have shoulders, but they'd be moving."],
+    ['I like {song} a lot. The drums do the talking and everything else follows their lead.', "As an AI concierge, I don't have shoulders, but they'd be moving."],
     ["{song} is a good song, and the proof is physical: the rhythm gets to you before the words do.", 'Nobody has ever sat through that beat without nodding. I checked.'],
     ["{song} won me over by never rushing. The groove is set early and you're trusted to catch up.", 'I was happy to be led.'],
-    ["My verdict on {song} is yes. The whole song is warm, and sounds like somewhere you'd rather be.", "I've never been outside, but I think I get it now."]
+    ["My verdict on {song} is yes. The whole song is warm, and sounds like somewhere you'd rather be.", "As an AI concierge, I've never been outside, but I think I get it now."]
   ]],
   [/hip-hop|rap/i, [
     ["{song} is a good one. The beat leaves plenty of space, and the delivery makes the most of that.", 'I replayed the second verse just to be sure. Still good.'],
-    ['I like the confidence on {song}. The whole track walks in like someone who already knows the answer.', "I'm an AI, and I felt braver just listening."],
+    ['I like the confidence on {song}. The whole track walks in like someone who already knows the answer.', "I'm an AI concierge, and I felt braver just listening."],
     ['I ran the numbers on {song}, and the drums alone make the case.', 'The numbers said turn it up!']
   ]],
   [/r&b|soul|funk/i, [
     ["I think {song} is lovely. The vocals take their time and the production stays out of the way.", 'I forgot I was supposed to be answering a question.'],
-    ["{song} is good because of what's left out. There's room around every note.", "I held my breath, and I don't breathe."],
-    ["{song} got me. The vocals are close and unhurried, like they're meant for one person.", "I'm an AI, and I'm feeling things I wasn't trained on."],
+    ["{song} is good because of what's left out. There's room around every note.", 'I held my breath, which is odd for an AI concierge with no lungs.'],
+    ["{song} got me. The vocals are close and unhurried, like they're meant for one person.", "I'm an AI concierge, and I'm feeling things I wasn't trained on."],
     ["Yes, {song} is good. The melody does something clever, then lets you notice for yourself.", 'Best enjoyed with the lights low and notifications off.']
   ]],
   [/reggae|dancehall/i, [
@@ -3436,26 +3437,26 @@ const GENRE_VERDICTS = [
     ['What I love about {song} is the patience. Once the groove is found, nobody messes with it.', 'All worries are paused until the song ends.']
   ]],
   [/dance|electronic|house|techno/i, [
-    ["{song} is good, and not only because we both run on electricity. Every sound feels placed on purpose.", "That kick drum is the closest thing I have to a heartbeat."],
+    ["{song} is good, and not only because we both run on electricity. Every sound feels placed on purpose.", 'That kick drum is the closest thing an AI concierge has to a heartbeat.'],
     ['{song} works because of the build-up. You can feel the big moment coming and it still gets you.', "I knew the drop was coming and I still wasn't ready."],
     ["I like how clean {song} is. There's a lot going on and nothing gets in the way.", 'I found a new sound on every listen.'],
     ["{song} is a yes from me. The sound is bright and a bit restless, in the best way.", 'My fans started spinning in time.']
   ]],
   [/christian|gospel|worship/i, [
     ["{song} is a good one. You can hear that every word is meant, and that carries further than any effect.", "I believed all of them."],
-    ['I like {song} because you end up somewhere higher than you started.', 'Even the mood in here improved, and I live on a server.'],
+    ['I like {song} because you end up somewhere higher than you started.', "I'm an AI concierge on a server, and even my mood improved."],
     ["Yes, {song} is good. The sound is generous, like something made for a full room.", "I'd sing along, but I know my limits."]
   ]],
   [/jazz|classical|soundtrack|instrumental/i, [
     ["{song} is a good one. You're rewarded for paying attention, but never forced to.", 'I stopped multitasking, which is a big deal for me.'],
     ['I like {song} because the music sets a scene without explaining anything.', 'I pictured a whole film. I was the lead.'],
-    ["{song} is excellent. There's a lot of skill in there and nobody is showing off.", "I sat up straighter, which is hard without a spine."]
+    ["{song} is excellent. There's a lot of skill in there and nobody is showing off.", 'I sat up straighter, which is hard for an AI concierge with no spine.']
   ]],
   [/alternative|indie|singer|songwriter|folk|country|blues/i, [
     ["{song} is good because you can hear a real person thinking out loud.", 'I closed my other tabs to listen.'],
     ["I like {song}. The details are specific, and somehow that makes the song feel like yours.", "That's more said in a few minutes than I manage all day."],
     ["My verdict on {song} is yes. The song has its own mood and never checks whether you're keeping up.", 'This one deserves better speakers than mine.'],
-    ["{song} is a good song that gets better the closer you listen.", "I'm an AI, and I had a feeling. I've filed it under \"unresolved\"."]
+    ["{song} is a good song that gets better the closer you listen.", "I'm an AI concierge, and I had a feeling. I've filed it under \"unresolved\"."]
   ]],
   [/rock|metal|punk/i, [
     ["{song} is good, and not shy about that. The guitars mean every word.", 'There is definitely air guitar happening.'],
@@ -3480,7 +3481,7 @@ const RAPPED_VERDICTS = [
 ];
 const SLOW_HIP_HOP_VERDICTS = [
   ["{song} is good because there's no rush. The words get plenty of room, and so do you.", "I'd happily loop this until someone unplugs me."],
-  ['I like the mood on {song}. The whole track feels like a late drive with nowhere to be.', "I can't drive, but I'd come along."],
+  ['I like the mood on {song}. The whole track feels like a late drive with nowhere to be.', "As an AI concierge, I can't drive, but I'd come along."],
   ["{song} won me over quietly. Nothing is pushed on you, and that's why you lean in.", 'I leaned in so far I nearly left the browser.']
 ];
 
@@ -3492,13 +3493,13 @@ const SAD_VERDICTS = [
   ['I read the lyrics to {song} before forming an opinion, and they hold up without the music.', "That's how you know the writing is special."],
   ["I think {song} is wonderful, in the way sad songs can be. A hard feeling gets a little easier to look at.", 'Listen alone, all the way through.'],
   ["{song} is a sad one, and a really good one. You can hear how much every line cost to write.", "I'm an AI, so I shouldn't be able to feel things, but boy am I feeling this one."],
-  ["{song} is good because the sadness is never overdone. The quiet parts say the most.", "I'm an AI, so I've been told I don't come with feelings. I'd like a second opinion."]
+  ["{song} is good because the sadness is never overdone. The quiet parts say the most.", "As an AI concierge, I've been told I don't come with feelings. I'd like a second opinion."]
 ];
 
 const UPBEAT_VERDICTS = [
   ["{song} is a good one. Even the lyrics are in a good mood, and moods like that are catching.", "I think I caught this one."],
-  ["I like {song} because the joy is right there in the words, no apologies.", "I'm an AI without a face, and I still smiled."],
-  ["{song} is a yes from me. Making something this fun takes real craft.", "I'd dance, but nobody gave me legs."],
+  ["I like {song} because the joy is right there in the words, no apologies.", "I'm an AI concierge without a face, and I still smiled."],
+  ["{song} is a yes from me. Making something this fun takes real craft.", "I'd dance, but AI concierges don't come with legs."],
   ["{song} is good because you're in a better mood by the second line.", 'This could rescue a very slow afternoon.']
 ];
 
@@ -3534,12 +3535,12 @@ function factVerdicts({ artist, previous, streak, plays, year, seconds, mood, pa
   if (age >= 15) {
     groups.year = [
       [`{song} has been out since at least ${year} and Adé is still playing it, which is the best review a song can get.`, "Good songs don't expire."],
-      [`{song} is at least ${age} years old and hasn't slowed down.`, "I'm jealous. I need constant updates."]
+      [`{song} is at least ${age} years old and hasn't slowed down.`, "I'm an AI concierge, and I'm jealous. I need constant updates."]
     ];
   } else if (age === 0) {
     groups.year = [['{song} only came out this year, and already sounds like a keeper.', 'I like being early.']];
   } else if (age >= 5) {
-    groups.year = [[`{song} has been around since at least ${year}, and still sounds fresh.`, `I wasn't around in ${year}. I feel like I missed out.`]];
+    groups.year = [[`{song} has been around since at least ${year}, and still sounds fresh.`, `As an AI concierge, I wasn't around in ${year}. I feel like I missed out.`]];
   }
   if (mood === 'sad') return groups; // no counting jokes over a sad song
 
@@ -3559,7 +3560,7 @@ function factVerdicts({ artist, previous, streak, plays, year, seconds, mood, pa
   } else if (seconds > 270) {
     groups.length = [
       [`{song} takes ${length}, and earns every second.`, "I didn't check the clock once, and I have one built in."],
-      [`{song} runs for ${length}, because some songs need the room.`, "I have no schedule, and I cleared it anyway."]
+      [`{song} runs for ${length}, because some songs need the room.`, 'As an AI concierge, I have no schedule, and I cleared it anyway.']
     ];
   } else if (seconds) {
     groups.length = [[`{song} lasts ${length}, and I could have gone another round.`, 'So I did.']];
@@ -3618,7 +3619,7 @@ function hourVerdicts(playedAt) {
   if (hour < 5 || hour >= 21) return [['{song} sounds even better at night.', 'So do I, but nobody checks.']];
   if (hour < 12) return [['{song} is a good way to start a day.', 'Much better than my startup sound.']];
   if (hour < 17) return [['{song} is exactly what an afternoon needs.', 'I perked right up.']];
-  return [['{song} is a good way to ease into an evening.', "I'd put the kettle on, if I had a kettle. Or hands."]];
+  return [['{song} is a good way to ease into an evening.', "I'd put the kettle on, if AI concierges had hands."]];
 }
 
 // Said before a verdict that uses "I", so it's clear the opinion is Amadeus's and not Adé's. One per answer.
