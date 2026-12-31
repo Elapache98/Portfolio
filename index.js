@@ -1,3 +1,7 @@
+// The page has its styles by now, so settle it once with transitions off, then allow them (see html:not(.ready) in styles.css)
+document.documentElement.offsetHeight;
+document.documentElement.classList.add('ready');
+
 // Performance optimizations for smooth scrolling
 let ticking = false;
 let lastScrollY = 0;
