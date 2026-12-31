@@ -15248,8 +15248,8 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 12.5px;
+  height: 12px;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg path {
@@ -15378,5 +15378,98 @@ body.article-page.case-study-enter {
 @media (prefers-reduced-motion: reduce) {
   #recentSongs li {
     animation: none;
+  }
+}
+
+/* Mobile bottom sheets: floating cards, inset from the screen edges.
+   Closed sheets travel an extra 64px so the gap and shadow clear the screen. */
+:root {
+  --sheet-gap: 10px;
+  --sheet-radius: 32px;
+  --sheet-shadow: 0 8px 40px rgba(30, 34, 45, 0.2);
+  --sheet-closed: translateY(calc(100% + 64px));
+}
+
+@media (max-width: 768px) {
+  .thought-modal-content {
+    box-sizing: border-box;
+    width: calc(100% - var(--sheet-gap) * 2);
+    max-height: 72vh;
+    max-height: 72dvh;
+    margin-bottom: var(--sheet-gap);
+    padding-top: 12px;
+    border-radius: var(--sheet-radius);
+    box-shadow: var(--sheet-shadow);
+  }
+
+  .thought-modal:not(.active) .thought-modal-content {
+    transform: var(--sheet-closed);
+  }
+
+  .thought-modal-content::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 5px;
+    margin: 0 auto 16px;
+    border-radius: 3px;
+    background: #d1d5db;
+  }
+
+  .lightbox-content {
+    box-sizing: border-box !important;
+    width: calc(100% - var(--sheet-gap) * 2) !important;
+    max-width: none !important;
+    margin: 0 0 var(--sheet-gap) !important;
+    padding-bottom: 20px !important;
+    border-radius: var(--sheet-radius) !important;
+    box-shadow: var(--sheet-shadow) !important;
+  }
+
+  .lightbox:not(.active) .lightbox-content,
+  .lightbox.closing .lightbox-content {
+    transform: var(--sheet-closed);
+  }
+}
+
+@media (max-width: 515px) {
+  /* Positioned against .floating-toolbar: a 16px strip centred on 98vw that
+     ends 32px above the bottom of the screen. */
+  .toolbar-options {
+    box-sizing: border-box;
+    right: calc(var(--sheet-gap) + 8px - 2vw);
+    bottom: calc(var(--sheet-gap) - 32px);
+    width: calc(100vw - var(--sheet-gap) * 2);
+    max-width: none;
+    padding: 12px 16px 16px;
+    border-radius: var(--sheet-radius);
+    box-shadow: var(--sheet-shadow);
+  }
+
+  .toolbar-options::before {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .toolbar-options .toolbar-btn {
+    border-radius: calc(var(--sheet-radius) - 16px);
+  }
+
+  .floating-toolbar.closing .toolbar-options {
+    transform: var(--sheet-closed);
+  }
+
+  .toolbar-scrim {
+    display: block;
+    z-index: 999;
+    background: rgba(30, 34, 45, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  body:has(.floating-toolbar.open) .toolbar-scrim {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
