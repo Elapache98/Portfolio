@@ -3258,11 +3258,18 @@ function findCover(song) {
 const SAD_WORDS = /\b(cry|cries|crying|cried|tears?|lonely|loneliness|alone|goodbye|broken|heartbreak|heartbroken|hurts?|hurting|pain|sorry|sorrow|lost|losing|empty|regrets?|died|dying|sad|sadness|miss you|missing you|without you|leave me|left me|gone|never be with you|liability|numb|drown|drowning|scars?|bleed|bleeding|ache|aching)\b/gi;
 const HAPPY_WORDS = /\b(dance|dancing|party|happy|smile|smiling|celebrate|sunshine|fun|joy|groove|jump|hands up|good time|shake|tonight|whine|enjoy|bounce|feel good|feeling good|vibes?|jam|jamming|weekend)\b/gi;
 
-function moodOf(lyrics) {
+// A song needs at least two different sad words to count as sad, and a repeated one only counts three times,
+// so one word in a chorus can't decide it. Words from the artist's name don't count (T-Pain sings his own a lot).
+function moodOf(lyrics, artist = '') {
   const words = lyrics.split(/\s+/).length;
-  const sad = (lyrics.match(SAD_WORDS) || []).length;
+  const ownName = artist.toLowerCase().split(/[^a-z]+/);
+  const sadWords = {};
+  (lyrics.match(SAD_WORDS) || []).map(word => word.toLowerCase())
+    .filter(word => !ownName.includes(word))
+    .forEach(word => { sadWords[word] = (sadWords[word] || 0) + 1; });
+  const sad = Object.values(sadWords).reduce((total, times) => total + Math.min(times, 3), 0);
   const happy = (lyrics.match(HAPPY_WORDS) || []).length;
-  if (sad >= 3 && sad / words >= 0.008 && sad > happy * 2) return 'sad';
+  if (sad >= 3 && Object.keys(sadWords).length >= 2 && sad / words >= 0.008 && sad > happy * 2) return 'sad';
   if (happy >= 4 && happy / words >= 0.012 && happy > sad * 2) return 'upbeat';
   return '';
 }
@@ -3349,7 +3356,7 @@ const THEMES = [
 ];
 
 // The lyrics are only counted, never shown. pace is words a minute, 0 if unknown.
-function readLyrics(lyrics, title, seconds) {
+function readLyrics(lyrics, song, seconds) {
   const words = lyrics ? lyrics.split(/\s+/).length : 0;
   const themes = THEMES
     .map(theme => ({ name: theme.name, count: (lyrics.match(theme.words) || []).length }))
@@ -3358,10 +3365,10 @@ function readLyrics(lyrics, title, seconds) {
     .slice(0, 3)
     .map(theme => theme.name);
   const plain = text => ` ${text.toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
-  const name = plain(title);
+  const name = plain(song.title);
   const lines = lyrics.split('\n').map(line => plain(line).trim()).filter(Boolean);
   return {
-    mood: moodOf(lyrics),
+    mood: moodOf(lyrics, song.artist),
     words,
     seconds,
     pace: seconds ? Math.round(words / seconds * 60) : 0,
@@ -3393,11 +3400,11 @@ function findMood(song) {
         return response.json();
       })
       .then(data => {
-        return readLyrics((data.plainLyrics || '').trim(), song.title, data.duration || 0);
+        return readLyrics((data.plainLyrics || '').trim(), song, data.duration || 0);
       })
       .catch(() => {
         songMoods.delete(song.key); // slow or busy, so allow another try
-        return readLyrics('', song.title, 0);
+        return readLyrics('', song, 0);
       });
     songMoods.set(song.key, mood);
   }
@@ -3484,6 +3491,31 @@ const SLOW_HIP_HOP_VERDICTS = [
   ['I like the mood on {song}. The whole track feels like a late drive with nowhere to be.', "As an AI concierge, I can't drive, but I'd come along."],
   ["{song} won me over quietly. Nothing is pushed on you, and that's why you lean in.", 'I leaned in so far I nearly left the browser.']
 ];
+
+// Rap battles and comedy songs. Their lyrics are jokes, so the mood and themes in them aren't taken seriously.
+// He never picks a winner, since some battles are between real people.
+const BATTLE_VERDICTS = [
+  ['{song} is a great fight, and both sides brought their best lines.', "I'm not saying who won. I have to live on the internet."],
+  ['I scored {song} round by round and still ended up with a draw.', "As an AI concierge, I don't have a mouth, but I definitely gasped."],
+  ['{song} is very silly and very well written, which is a hard mix to get right.', 'I laughed in binary.'],
+  ['{song} is wall-to-wall insults, and I enjoyed every one of them.', "Nobody battle me, please. I'd need a few seconds to load."],
+  ['{song} is an argument I could happily listen to all day.', 'I rewound the best burn three times.']
+];
+const COMEDY_VERDICTS = [
+  ['{song} is funny the first time and even better made the second.', "As an AI concierge, I don't have a belly, but I laughed from there."],
+  ['{song} is a joke that somebody took the time to do properly, and I like that.', 'My laugh is still loading.'],
+  ['{song} is very silly, and I mean that as high praise.', 'I tried the best line on my other tabs. Tough crowd.']
+];
+
+// Verdicts for a rap battle or a comedy song, or an empty list for anything else
+function comedyVerdicts(song, genre) {
+  const sides = song.title.split(/\s+vs?\.?\s+/i).map(side => side.trim()).filter(Boolean);
+  const battle = /\brap battles?\b/i.test(song.artist) || (sides.length === 2 && /comedy|hip-hop|rap/i.test(genre));
+  if (!battle) return /comedy/i.test(genre) ? COMEDY_VERDICTS : [];
+  if (sides.length !== 2) return BATTLE_VERDICTS;
+  const [one, other] = sides.map(side => `<b>${escapeTags(side)}</b>`);
+  return [...BATTLE_VERDICTS, [`${one} and ${other} both came prepared, and that's what makes this battle so good.`, "As an AI concierge, I don't have money, but I'd pay for a rematch."]];
+}
 
 // Some of these songs are about serious things, so the endings are gentle
 const SAD_VERDICTS = [
@@ -3634,8 +3666,10 @@ const LEAD_INS = [
 // Different verdicts on the latest song, one per answer
 function songVerdicts(songs, detail, lyrics, count) {
   const song = songs[0];
-  const { mood = '', pace = 0, themes = [], titleCount = 0, repeated = null } = lyrics || {};
+  const { pace = 0, titleCount = 0, repeated = null } = lyrics || {};
   const { genre = '', year = 0 } = detail || {};
+  const comedy = comedyVerdicts(song, genre);
+  const { mood = '', themes = [] } = comedy.length ? {} : lyrics || {};
   const change = songs.findIndex(other => other.artist !== song.artist);
   const spoken = spokenLines();
   const asVerdicts = list => list.map(([why, punchline]) => ({ id: why, why, punchline }));
@@ -3657,7 +3691,7 @@ function songVerdicts(songs, detail, lyrics, count) {
     titleCount,
     repeated
   })).map(([name, list]) => pickOne(name, list));
-  const about = THEMES
+  const about = comedy.length ? asVerdicts(comedy) : THEMES
     .filter(theme => themes.includes(theme.name) && (mood !== 'sad' || theme.gentle))
     .map(theme => pickOne(theme.name, theme.verdicts));
 
@@ -3667,6 +3701,7 @@ function songVerdicts(songs, detail, lyrics, count) {
     if (pace >= RAPPED_PACE) forGenre = [...forGenre, ...RAPPED_VERDICTS];
     else if (pace && pace < SLOW_PACE) forGenre = SLOW_HIP_HOP_VERDICTS;
   }
+  if (comedy.length) forGenre = [];
   const fitting = mood === 'sad' ? SAD_VERDICTS : mood === 'upbeat' ? UPBEAT_VERDICTS : forGenre;
 
   // Three or more by one artist is the best story in the list, so it always gets told
