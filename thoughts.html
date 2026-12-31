@@ -9,7 +9,8 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://adeobayomi.me/thoughts.html">
   <link rel="icon" type="image/webp" href="Notionme.webp">
-  <link rel="stylesheet" href="styles.css?v=sheets2">
+  <link rel="preload" as="image" href="Proctor hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=sheets3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
@@ -81,10 +82,10 @@
               <span class="thought-location">📍 Haines City, FL</span>
             </div>
             <h3 class="thought-title">On Agents: Classroom or Inbox?</h3>
-            <p class="thought-preview">We are no longer working with one assistant. We are working with many agents at once: researching, drafting, coding, scheduling, in parallel. But the tools we use to manage them were built for a different era....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></p>
+            <p class="thought-preview">We are no longer working with one assistant. We are working with many agents at once: researching, drafting, coding, scheduling, in parallel. But the tools we use to manage them were built for a different <span class="see-more-end">era....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></span></p>
           </div>
           <div class="thought-card-media">
-            <img src="Proctor hero.webp" alt="Proctor, a shared classroom for supervising AI agents" loading="lazy">
+            <img src="Proctor hero.webp" alt="Proctor, a shared classroom for supervising AI agents" class="preloaded" fetchpriority="high">
           </div>
           <div class="thought-body-truncated" hidden>
 
@@ -115,8 +116,8 @@
 
             <h4>Three principles for what could come next</h4>
             <p><b>1. Spatial awareness and body language over conversational navigation.</b> You should understand your agents without opening their threads. Work should have a place. At a glance, you should see who is working on what, what is moving, what is stuck, and what is done. Like walking into a room and reading it instantly, not interviewing everyone one by one.</p>
-            <p><b>2. Ambient intelligence over constant notifications.</b> The environment communicates what matters, when it matters. Progress should be visible without being announced. Interruptions should be reserved for moments that actually need you. Silence should mean things are going well, not that you have missed something.</p>
-            <p><b>3. Human supervision over micromanagement.</b> You provide direction, make consequential decisions, and let agents handle execution. The human role is not to approve every step. It is to set intent, judge tradeoffs, and own the decisions that carry weight. Everything else should flow.</p>
+            <p><b>2. Ambient intelligence over constant notifications.</b> The environment communicates what matters, when it matters. Progress should be visible without being announced. Interruptions should be reserved for moments that actually need you: when an agent hits a wall, it raises a specific flag, “I need your input on this,” instead of burying the problem in paragraphs of chat. Silence should mean things are going well, not that you have missed something.</p>
+            <p><b>3. Human supervision over micromanagement.</b> You define the goal, the system shows you the state and does the heavy lifting, and chat only opens when an agent needs a judgment call it can't make itself. The human role is not to approve every step. It is to set intent, judge tradeoffs, and own the decisions that carry weight. Everything else should flow.</p>
 
             <br>
 
@@ -129,13 +130,15 @@
             <img src="Proctor splash.webp" alt="Proctor: every agent visible in one shared classroom" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
 
             <h4>A shared classroom with doors</h4>
-            <p>I believe in a shared classroom with the ability to enter individual agent workspaces. The classroom is the default. It is where you supervise: every agent visible, status legible, attention drawn only where it is needed. When something deserves depth, you step into that agent's workspace, work closely, and step back out without losing the whole picture. I find that this pattern provides overview by default, depth on demand.</p>
+            <p>I believe in a shared classroom with the ability to enter individual agent workspaces. The classroom is the default. It isn't an infinite chat transcript; it's a room where every agent has a clear role, a live status, and a point where it stops and asks for your decision.</p>
+            <p>Take Asha, the agent filing taxes in Proctor. When she gets stuck on an invoice, you don't find out by scrolling through a chat. She raises a flag you can see from across the room: “Is the $550 real?” You step into her workspace, settle it, and step back out without losing the whole picture.</p>
+            <p>Chat still has a place. It's how an agent escalates, pinned to a specific piece of work, not the entire operating system. Overview by default, depth on demand.</p>
 
             <br>
 
             <img src="agent workspace.webp" alt="Proctor: stepping into an individual agent's workspace" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
 
-            <p>This isn’t a settled dogma or a solved architecture; it is an active prototype and a point of view. The tooling for orchestration is barely being born, and these principles are a bet on where the center of gravity has to move once chat-only fatigue inevitably sets in. Proctor does not claim to solve every edge case of spatial telemetry today; it is a speculative design artifact built to test a single question: what happens when we stop treating autonomous agents like an endless messaging queue and start treating them like a room?</p>
+            <p>This isn't a finished answer. It's a working prototype and a point of view. Proctor is built to test one question: what happens when we stop treating agents like an endless message queue and start treating them like a room?</p>
 
             <p>Because it's a prototype, the experience below is simulated. The agents, their tasks, and their check-ins aren't connected to real tools or data; they're there to show how supervising a classroom of agents could feel.</p>
 
@@ -169,10 +172,10 @@
               <span class="thought-location">📍 Brookline, MA</span>
             </div>
             <h3 class="thought-title">The Interpolation of Design</h3>
-            <p class="thought-preview">This thought came from a conversation I had during a 1:1 with Forbes' VP of Product Design. At one point, he used the word “interpolation” to describe design patterns that carry across industries....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></p>
+            <p class="thought-preview">This thought came from a conversation I had during a 1:1 with Forbes' VP of Product Design. At one point, he used the word “interpolation” to describe design patterns that carry across <span class="see-more-end">industries....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></span></p>
           </div>
           <div class="thought-card-media">
-            <img src="https://media.giphy.com/media/L3ERvA6jWCd0qO4NdX/giphy_s.gif" alt="Leonardo DiCaprio pointing at TV meme" loading="lazy">
+            <img src="https://media.giphy.com/media/L3ERvA6jWCd0qO4NdX/giphy_s.gif" alt="Leonardo DiCaprio pointing at TV meme" class="preloaded">
           </div>
           <div class="thought-body-truncated" hidden>
             <p></p>
@@ -325,7 +328,7 @@
 
   </div>
   <div class="toolbar-scrim"></div>
-  <script src="index.js?v=thoughts-cta1"></script>
+  <script src="index.js?v=nav1"></script>
   <script src="particles.js"></script>
   <script src="image-optimizer.js"></script>
   <script src="footer-forest.js?v=22"></script>
