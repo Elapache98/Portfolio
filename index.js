@@ -1338,7 +1338,7 @@ document.addEventListener('DOMContentLoaded', function() {
       'ai-notifications': {
         hook: "Most Forbes readers arrive, read one story, and leave. Want the short version of how we tried to change that?",
         html: `
-          <p><span class="summary-lead">Summary:</span> In the <a class="summary-cite" href="#introduction">introduction</a>, we learn the largest share of Forbes' audience is anonymous: they land from search or social, read the one story that brought them, and leave. This meant <a class="summary-cite" href="#why">why</a>, without a registered relationship,Forbes was leaving retention and revenue on the table, and readers had little reason to come back.</p>
+          <p><span class="summary-lead">Summary:</span> In the <a class="summary-cite" href="#introduction">introduction</a>, we learn the largest share of Forbes' audience is anonymous: they land from search or social, read the one story that brought them, and leave. This is <a class="summary-cite" href="#why">why</a>, without a registered relationship, Forbes was leaving retention and revenue on the table, and readers had little reason to come back.</p>
           <p><span class="summary-lead">Call out:</span> That missing reason to come back is what the <a class="summary-cite" href="#results">results</a> measured. Three months after launch, 10.14% of those anonymous visitors became registered members, about 7.5k people, and notifications beat the other acquisition channels by 2.07%. The <a class="summary-cite" href="#solution">solution</a> behind that return had to grow the audience without cheapening the edit, so the useful parts of notifications sat behind a free account, with an upgrade moment tied to how people were already using the freemium tier.</p>
           <p><span class="summary-lead">Why this matters:</span> The <a class="summary-cite" href="#lessons">lessons</a> from sitting between editorial and product, and from that account wall, were to know what kind of product you have and design the ask to match it. Here, a simple wall on a useful feature was enough to move those signups.</p>
         `
@@ -3142,9 +3142,9 @@ const typingFeedback = {
 const aiAnswers = {
 
   "2": [
-    "\"<b>If you never set the stage, how do you expect to perform?</b>\" — Adé's drama teacher, always pushed him to be proactive in life....Kudos to her for that clever word-play that always stuck with him.",
-    "\"<b>Look how many finish-lines it took for you to get here</b>.\" — Hmmm..... I think Adé saw a Nike ad somewhere in Boston but I guess it's something about focusing on the journey not the destination from what I can decipher.",
-          "\"<b>It's better to have 100 customers that love you, than 1 million customers who sorta like you</b>.\" - The full spiel can be found <a href='https://x.com/StartupArchive_/status/1737446769519124584?lang=en' target='_blank' style='color: #5b4b34; text-decoration: underline;'>here</a>. \"Quality Trumps Quantity\" is a concise way to get the message across.",
+    "\"<b>If you never set the stage, how do you expect to perform?</b>\" — Adé's drama teacher always pushed him to be proactive in life.... Kudos to her for that clever wordplay that always stuck with him.",
+    "\"<b>Look how many finish lines it took for you to get here</b>.\" — Hmmm..... I think Adé saw a Nike ad somewhere in Boston but I guess it's something about focusing on the journey, not the destination, from what I can decipher.",
+          "\"<b>It's better to have 100 customers that love you than 1 million customers who sorta like you</b>.\" - The full spiel can be found <a href='https://x.com/StartupArchive_/status/1737446769519124584?lang=en' target='_blank' style='color: #5b4b34; text-decoration: underline;'>here</a>. \"Quality Trumps Quantity\" is a concise way to get the message across.",
           
   ],
 
@@ -3227,9 +3227,14 @@ async function searchCover(song) {
   let best = bestMatch(song, await askApple('search', { term: `${song.artist} ${song.title}`, entity: 'song', limit: 10 }));
   if (!best) {
     // Apple's search misses some lesser-known songs, so look through the artist's own catalogue
-    const artists = await askApple('search', { term: song.artist, entity: 'musicArtist', limit: 5 });
-    const artist = artists.find(result => plainName(result.artistName) === plainName(song.artist));
-    if (artist) best = bestMatch(song, await askApple('lookup', { id: artist.artistId, entity: 'song', limit: 200 }));
+    // (for a duet, that means each artist's in turn)
+    const names = [...new Set([song.artist, ...song.artist.split(/\s*(?:,|&| x )\s*/i)])].filter(Boolean).slice(0, 3);
+    for (const name of names) {
+      const artists = await askApple('search', { term: name, entity: 'musicArtist', limit: 5 });
+      const artist = artists.find(result => plainName(result.artistName) === plainName(name));
+      if (artist) best = bestMatch(song, await askApple('lookup', { id: artist.artistId, entity: 'song', limit: 200 }));
+      if (best) break;
+    }
   }
   return best
     ? {
@@ -3302,7 +3307,7 @@ const THEMES = [
     ["Family keeps coming up in {song}, and I was listening closely.", 'I nearly called my motherboard.']
   ] },
   { name: 'time', gentle: true, words: /\b(time|times|remember|memory|memories|yesterday|years?|forever|young|older|growing)\b/gi, verdicts: [
-    ['Time keeps coming up in {song}, and mine was well spent.', "I'd give up those minutes again."],
+    ['{song} has a lot to say about time, and was well worth mine.', "As an AI concierge, I don't get any older, so I played the song again."],
     ["{song} made me nostalgic for things I wasn't there for.", "Not bad for an AI concierge that's only ever existed in this tab."]
   ] },
   { name: 'dreams', gentle: true, words: /\b(dreams?|dreaming|wish|wishing|hope|hoping|believe|imagine|fly|flying|clouds?)\b/gi, verdicts: [
