@@ -17,6 +17,7 @@ class ImageOptimizer {
     
     // Add fade-in to existing images
     this.addFadeInToExistingImages();
+    document.querySelectorAll('.photo-row').forEach(row => this.cascadePhotoRow(row));
   }
 
   addFadeInToExistingImages() {
@@ -25,6 +26,9 @@ class ImageOptimizer {
       // Always start invisible for animation
       img.style.opacity = '0';
       img.style.transition = 'opacity 0.6s ease';
+      
+      // Photo rows (Home and About) fade in one after another instead
+      if (img.closest('.photo-row')) return;
       
       if (img.complete && img.naturalHeight !== 0) {
         // Image is already loaded (cached) - animate immediately
@@ -42,6 +46,47 @@ class ImageOptimizer {
         };
       }
     });
+  }
+
+  // Domino fade: each photo follows the one before it, starting when the row is on screen
+  cascadePhotoRow(row) {
+    const STEP = 40;       // gap between photos (ms): small, so they overlap into a soft ripple
+    const MAX_WAIT = 700;  // a slow photo can't hold up the ones after it for longer than this
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    
+    const start = () => {
+      let turn = wait(100);
+      
+      row.querySelectorAll('img').forEach(img => {
+        const loaded = img.complete
+          ? Promise.resolve()
+          : new Promise(resolve => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            });
+        
+        turn.then(() => loaded).then(() => {
+          img.style.opacity = '1';
+          img.classList.add('loaded');
+        });
+        
+        turn = turn
+          .then(() => Promise.race([loaded, wait(MAX_WAIT)]))
+          .then(() => wait(STEP));
+      });
+    };
+    
+    if (!('IntersectionObserver' in window)) {
+      start();
+      return;
+    }
+    
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      start();
+    }, { threshold: 0.2 });
+    observer.observe(row);
   }
 
   preloadCriticalImages() {
