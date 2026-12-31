@@ -573,6 +573,9 @@ document.addEventListener('DOMContentLoaded', function() {
       // Skip if already handled by GIF loading logic
       if (img.closest('.gif-container')) return;
       
+      // Photo rows fade in one by one (cascadePhotoRow in image-optimizer.js)
+      if (img.closest('.photo-row')) return;
+      
       // Skip preloaded images (they should load immediately)
       // Dynamic preload system - only preload images that exist on current page
   function preloadCriticalImages() {

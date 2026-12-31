@@ -14255,7 +14255,7 @@ html {
 
   /* Disable any unwanted animations on thought cards for mobile */
   .thought-card,
-  .thought-card * {
+  .thought-card *:not(img) {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -15490,9 +15490,10 @@ body.article-page.case-study-enter {
   }
 }
 
-/* Holds the picture's place on the Thoughts cards, so there's no white gap while it loads */
-.thought-card-media img {
-  background: #f1f0ec;
+/* About photos and Thoughts covers start hidden, so image-optimizer.js can fade them in like the Work covers */
+.photo-row img:not(.loaded),
+.thought-card-media img:not(.loaded) {
+  opacity: 0;
 }
 
 /* No transitions until index.js adds .ready. On iPhones, hidden layers (thought drawer, menu dimming)
