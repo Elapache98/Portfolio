@@ -15494,3 +15494,11 @@ body.article-page.case-study-enter {
 .thought-card-media img {
   background: #f1f0ec;
 }
+
+/* No transitions until index.js adds .ready. On iPhones, hidden layers (thought drawer, menu dimming)
+   could start out visible before this file arrived, then fade away as the page loaded. */
+html:not(.ready) *,
+html:not(.ready) *::before,
+html:not(.ready) *::after {
+  transition: none !important;
+}
