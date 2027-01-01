@@ -162,6 +162,11 @@ function loadThreeJS() {
   script.onload = function() {
     console.log('Three.js loaded successfully');
     initParticles();
+    const canvas = document.getElementById('particleCanvas');
+    if (canvas && canvas.style.opacity === '0') {
+      canvas.style.transition = 'opacity 1.5s ease';
+      requestAnimationFrame(() => requestAnimationFrame(() => { canvas.style.opacity = '1'; }));
+    }
   };
   script.onerror = function() {
     console.error('Failed to load Three.js');
@@ -169,9 +174,24 @@ function loadThreeJS() {
   document.head.appendChild(script);
 }
 
+// On pages with a photo row, let the photos finish coming in first (see revealPhotoRow in image-optimizer.js),
+// then fade the particles in behind them.
+function startParticles() {
+  setTimeout(() => {
+    const entrance = window.photoRowEntrance;
+    if (!entrance) {
+      loadThreeJS();
+      return;
+    }
+    const canvas = document.getElementById('particleCanvas');
+    if (canvas) canvas.style.opacity = '0';
+    Promise.race([entrance, new Promise(resolve => setTimeout(resolve, 3500))]).then(loadThreeJS);
+  }, 0);
+}
+
 // Start loading Three.js when DOM is ready
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', loadThreeJS);
+  document.addEventListener('DOMContentLoaded', startParticles);
 } else {
-  loadThreeJS();
-} 
+  startParticles();
+}
