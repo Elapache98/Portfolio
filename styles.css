@@ -13540,14 +13540,17 @@ html {
   align-items: center;
   gap: 24px;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.thought-card:hover,
+/* Only the cover grows, like on Work. It's a smaller image, so 2.5% here looks the same as 1% there. */
+.thought-card:hover .thought-card-media,
+.thought-card:focus-visible .thought-card-media {
+  transform: scale(1.025);
+}
+
 .thought-card:focus-visible {
-  border-color: #dde1e5;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  outline: none;
+  outline: 2px solid #947b57;
+  outline-offset: 3px;
 }
 
 .thought-card-body {
@@ -13560,6 +13563,7 @@ html {
 .thought-card-media {
   flex: 0 0 225px;
   max-width: 225px;
+  transition: transform 0.25s ease;
 }
 
 .thought-card-media img {
@@ -15510,6 +15514,42 @@ body.article-page.case-study-enter {
 @media (prefers-reduced-motion: reduce) {
   .photo-row img {
     transform: none;
+  }
+}
+
+/* Liquid glass edge: light catches the top left and bottom right of the rim, with a soft shade inside for
+   thickness. Chromium also bends what's behind it (glass.js). Everything else gets this lighter blur. */
+.floating-logo,
+.toolbar-hamburger,
+.close-thought-btn,
+#lightbox-close,
+.footer-contact,
+.last-row.has-footer-forest > p,
+.amadeus-split::before {
+  --glass-edge:
+    inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.95),
+    inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.75),
+    inset 0 0 5px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -7px 10px -7px rgba(70, 56, 32, 0.16),
+    inset 0 5px 8px -6px rgba(70, 56, 32, 0.08);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.06);
+  box-shadow: var(--glass-edge), 0 6px 20px 0 rgba(50, 42, 28, 0.1), 0 1px 3px 0 rgba(50, 42, 28, 0.06);
+}
+
+/* On phones the toolbar itself is an invisible strip, so only the larger pill is glass */
+@media (min-width: 516px) {
+  .floating-toolbar {
+    /* The last two lift dark images to a mid grey and leave white as it is, so the black labels stay readable */
+    backdrop-filter: blur(16px) saturate(220%) contrast(0.46) brightness(1.38);
+    -webkit-backdrop-filter: blur(16px) saturate(220%) contrast(0.46) brightness(1.38);
+    box-shadow:
+      inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.95),
+      inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.75),
+      inset 0 0 5px 1px rgba(255, 255, 255, 0.35),
+      inset 0 -7px 10px -7px rgba(70, 56, 32, 0.16),
+      inset 0 5px 8px -6px rgba(70, 56, 32, 0.08),
+      0 6px 20px 0 rgba(50, 42, 28, 0.08);
   }
 }
 
