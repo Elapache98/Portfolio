@@ -17,18 +17,20 @@ class ImageOptimizer {
     
     // Add fade-in to existing images
     this.addFadeInToExistingImages();
-    document.querySelectorAll('.photo-row').forEach(row => this.cascadePhotoRow(row));
+    const photoRow = document.querySelector('.photo-row');
+    // particles.js waits for this, because its startup freezes the page for a moment
+    if (photoRow) window.photoRowEntrance = this.revealPhotoRow(photoRow);
   }
 
   addFadeInToExistingImages() {
     // Add fade-in animation to images that are already loaded
     document.querySelectorAll('img:not([data-src])').forEach(img => {
+      // Photo rows (Home and About) have their own entrance, see revealPhotoRow
+      if (img.closest('.photo-row')) return;
+      
       // Always start invisible for animation
       img.style.opacity = '0';
       img.style.transition = 'opacity 0.6s ease';
-      
-      // Photo rows (Home and About) fade in one after another instead
-      if (img.closest('.photo-row')) return;
       
       if (img.complete && img.naturalHeight !== 0) {
         // Image is already loaded (cached) - animate immediately
@@ -48,45 +50,60 @@ class ImageOptimizer {
     });
   }
 
-  // Domino fade: each photo follows the one before it, starting when the row is on screen
-  cascadePhotoRow(row) {
-    const STEP = 40;       // gap between photos (ms): small, so they overlap into a soft ripple
-    const MAX_WAIT = 700;  // a slow photo can't hold up the ones after it for longer than this
-    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Photo row entrance: wait until the photos on screen are fully decoded, then let them settle in together.
+  // The motion itself is in styles.css (.photo-row img).
+  // Returns a promise: done once the photos are in, or right away if the row is off screen when the page loads.
+  revealPhotoRow(row) {
+    const STEP = 60;        // offset between neighbouring photos (ms)
+    const FADE = 900;       // matches the opacity transition in styles.css
+    const MAX_WAIT = 1500;  // after this, start with whatever is ready
+    const photos = Array.from(row.querySelectorAll('img'));
+    const ready = new Set();
+    let started = false;
+    let finish;
+    const entrance = new Promise(resolve => { finish = resolve; });
+    
+    const show = (img, delay) => {
+      img.style.transitionDelay = `${delay}ms`;
+      img.classList.add('loaded');
+    };
+    
+    const decoded = photos.map(img =>
+      (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        ready.add(img);
+        if (started) show(img, 0); // arrived late: comes in on its own
+      })
+    );
     
     const start = () => {
-      let turn = wait(100);
+      const edge = row.getBoundingClientRect().right;
+      const onScreen = decoded.filter((_, i) => photos[i].getBoundingClientRect().left < edge);
       
-      row.querySelectorAll('img').forEach(img => {
-        const loaded = img.complete
-          ? Promise.resolve()
-          : new Promise(resolve => {
-              img.addEventListener('load', resolve, { once: true });
-              img.addEventListener('error', resolve, { once: true });
-            });
-        
-        turn.then(() => loaded).then(() => {
-          img.style.opacity = '1';
-          img.classList.add('loaded');
-        });
-        
-        turn = turn
-          .then(() => Promise.race([loaded, wait(MAX_WAIT)]))
-          .then(() => wait(STEP));
-      });
+      Promise.race([
+        Promise.all(onScreen),
+        new Promise(resolve => setTimeout(resolve, MAX_WAIT))
+      ]).then(() => requestAnimationFrame(() => {
+        started = true;
+        photos.filter(img => ready.has(img)).forEach((img, i) => show(img, i * STEP));
+        setTimeout(finish, FADE + onScreen.length * STEP);
+      }));
     };
     
     if (!('IntersectionObserver' in window)) {
       start();
-      return;
+      return entrance;
     }
     
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+      if (!entries.some(entry => entry.isIntersecting)) {
+        finish();
+        return;
+      }
       observer.disconnect();
       start();
     }, { threshold: 0.2 });
     observer.observe(row);
+    return entrance;
   }
 
   preloadCriticalImages() {
