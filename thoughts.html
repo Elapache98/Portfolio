@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://adeobayomi.me/thoughts.html">
   <link rel="icon" type="image/webp" href="Notionme.webp">
   <link rel="preload" as="image" href="Proctor hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=general2">
+  <link rel="stylesheet" href="styles.css?v=general3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -90,58 +90,55 @@
           </div>
           <div class="thought-body-truncated" hidden>
 
-            <p>This thought started with a tweet. Savannah Feder called the decision inbox the biggest UX pattern of 2027: a ranked queue of decisions, filtered from every agent you run, that replaces the chat window for good.</p>
+            <p>This thought started with a tweet. Savannah Feder called the decision inbox the biggest UX pattern of 2027, one that replaces the chat window for good.</p>
 
             <blockquote class="tweet-embed"><p lang="en" dir="ltr">the decision inbox is going to be the biggest ux pattern of 2027.<br><br>and it's going to kill the chat window for good.<br><br>intelligence is scaling exponentially while human attention stays fixed.<br><br>that breaks chat, which was built for one conversation at a time with no hierarchy for your attention.<br><br>what comes next is the decision inbox.<br><br>it replaces chat threads with a ranked queue of decisions that need human judgment.<br><br>an attention filter screens claude code, codex, grokbot, slack, email to surface only what needs you.<br><br>every decision teaches it your taste, priorities, and judgment, so the same attention covers more work over time.<br><br>there's a reason this works.<br><br>the decision inbox was inspired by humanity's oldest interface.<br><br>5,000 years ago, humans invented writing as ordered lists to track growing trade.<br><br>and ordered lists are still the fastest way for a human to review at scale.<br><br>that's why the inbox won email, the feed won social, and the decision inbox will win agents.<br><br>because it unlocks a scaling law for human attention.</p>&mdash; Savannah (@SavannahFeder) <a href="https://x.com/SavannahFeder/status/2133772326617702680?ref_src=twsrc%5Etfw">December 18, 2026</a></blockquote>
 
-            <p>I agree that chat breaks once you're running more than one agent. But another inbox felt like the same answer in a new coat, and dax had already put that fatigue best, months earlier:</p>
+            <p>I agree that chat breaks once you're running more than one agent. But another inbox felt like the same answer in a new coat. dax put that fatigue best, months earlier:</p>
 
             <blockquote class="tweet-embed"><p lang="en" dir="ltr">how many times are you guys gonna build this <a href="https://t.co/bsT6mF3BQZ">https://t.co/bsT6mF3BQZ</a></p>&mdash; dax (@thdxr) <a href="https://x.com/thdxr/status/2052872054592929902?ref_src=twsrc%5Etfw">May 8, 2026</a></blockquote>
 
-            <p>So here's what I think comes next instead.</p>
-
             <br>
 
-            <p class="lead-paragraph">We are no longer working with one assistant. We are working with many agents at once: researching, drafting, coding, scheduling, in parallel. But the tools we use to manage them were built for a different era. We are trying to orchestrate a team of agents through a chat window.</p>
+            <p class="lead-paragraph">We are no longer working with one assistant. We are working with many agents at once, and still trying to run them all through a chat window.</p>
 
             <br>
 
             <h4>The problem with threads and inboxes</h4>
-            <p>Today, managing multiple agents means one of two things. Either every agent lives in its own thread, or every agent reports into an inbox. Both break down quickly.</p>
-            <p><b>Threads hide state.</b> To know what an agent is doing, you have to open it, scroll, and reconstruct context. Ten agents means ten conversations to reread.</p>
-            <p><b>Inboxes flatten priority.</b> Every update arrives as a message demanding attention. A finished task, a trivial question, and a critical decision all look the same.</p>
-            <p><b>Both turn you into a dispatcher.</b> You end up approving every step, answering every ping, and losing the work itself in the coordination.</p>
-            <p class="lead-paragraph">The result is that more agents create more noise, not more leverage.</p>
+            <p><b class="thought-point">Threads hide state</b> To know what an agent is doing, you have to open it, scroll, and piece it together. Ten agents means ten conversations to reread.</p>
+            <p><b class="thought-point">Inboxes flatten priority</b> A finished task, a trivial question, and a critical decision all look the same. Even a ranked inbox only shows you what it thinks you should see.</p>
+            <p><b class="thought-point">Both turn you into a dispatcher</b> You spend your time answering pings and lose the work itself.</p>
+            <p class="lead-paragraph">More agents create more noise, not more leverage.</p>
 
             <br>
 
             <h4>Three principles for what could come next</h4>
-            <p><b>1. Spatial awareness and body language over conversational navigation.</b> You should understand your agents without opening their threads. Work should have a place. At a glance, you should see who is working on what, what is moving, what is stuck, and what is done. Like walking into a room and reading it instantly, not interviewing everyone one by one.</p>
-            <p><b>2. Ambient intelligence over constant notifications.</b> The environment communicates what matters, when it matters. Progress should be visible without being announced. Interruptions should be reserved for moments that actually need you: when an agent hits a wall, it raises a specific flag, “I need your input on this,” instead of burying the problem in paragraphs of chat. Silence should mean things are going well, not that you have missed something.</p>
-            <p><b>3. Human supervision over micromanagement.</b> You define the goal, the system shows you the state and does the heavy lifting, and chat only opens when an agent needs a judgment call it can't make itself. The human role is not to approve every step. It is to set intent, judge tradeoffs, and own the decisions that carry weight. Everything else should flow.</p>
+            <p><b class="thought-point">1. Spatial awareness and body language over conversational navigation</b> At a glance, you should see who is working on what, what is stuck, and what is done. Like walking into a room and reading it instantly, not interviewing everyone one by one.</p>
+            <p><b class="thought-point">2. Ambient intelligence over constant notifications</b> Progress should be visible without being announced. When an agent hits a wall, it raises a specific flag: “I need your input on this.” Silence should mean things are going well, not that you have missed something.</p>
+            <p><b class="thought-point">3. Human supervision over micromanagement</b> You set the goal, judge the tradeoffs, and own the decisions that carry weight. Everything else should flow.</p>
 
             <br>
 
             <h4>The defining question</h4>
-            <p class="lead-paragraph">One question will shape this product more than any other: do agents share one common classroom, or does each agent have its own room that you enter?</p>
-            <p>Separate rooms preserve focus but recreate the thread problem: you only see what you walk into. A single shared room preserves overview but can become crowded and shallow.</p>
+            <p class="lead-paragraph">Do agents share one common classroom, or does each agent have its own room that you enter?</p>
+            <p>Separate rooms preserve focus, but you only see what you walk into. A shared room gives you the overview, but it can get crowded.</p>
 
             <br>
 
             <img src="Proctor splash.webp" alt="Proctor: every agent visible in one shared classroom" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
 
             <h4>A shared classroom with doors</h4>
-            <p>I believe in a shared classroom with the ability to enter individual agent workspaces. The classroom is the default. It isn't an infinite chat transcript; it's a room where every agent has a clear role, a live status, and a point where it stops and asks for your decision.</p>
-            <p>Take Asha, the agent filing taxes in Proctor. When she gets stuck on an invoice, you don't find out by scrolling through a chat. She raises a flag you can see from across the room: “Is the $550 real?” You step into her workspace, settle it, and step back out without losing the whole picture.</p>
-            <p>Chat still has a place. It's how an agent escalates, pinned to a specific piece of work, not the entire operating system. Overview by default, depth on demand.</p>
+            <p>I believe in both: a shared classroom by default, with a door into each agent's workspace. Every agent has a clear role, a live status, and a point where it stops and asks for your decision.</p>
+            <p>Take Asha, the agent filing taxes in Proctor. When she gets stuck on an invoice, she raises a flag you can see from across the room: “Is the $550 real?” You step into her workspace, settle it, and step back out without losing the whole picture.</p>
+            <p>Chat still has a place. It's how an agent escalates, pinned to a specific piece of work. Overview by default, depth on demand.</p>
 
             <br>
 
             <img src="agent workspace.webp" alt="Proctor: stepping into an individual agent's workspace" style="width: 100%; border-radius: 12px; margin-bottom: 32px;">
 
-            <p>This isn't a finished answer. It's a working prototype and a point of view. Proctor is built to test one question: what happens when we stop treating agents like an endless message queue and start treating them like a room?</p>
+            <p>This isn't a finished answer. Proctor is a working prototype, built to test one question: what happens when we stop treating agents like an endless message queue and start treating them like a room?</p>
 
-            <p>Because it's a prototype, the experience below is simulated. The agents, their tasks, and their check-ins aren't connected to real tools or data; they're there to show how supervising a classroom of agents could feel.</p>
+            <p>The experience below is simulated. The agents and their tasks aren't connected to real tools or data; they're there to show how supervising a classroom of agents could feel.</p>
 
             <br>
 
@@ -173,14 +170,14 @@
               <span class="thought-location">📍 Brookline, MA</span>
             </div>
             <h3 class="thought-title">The Interpolation of Design</h3>
-            <p class="thought-preview">This thought came from a conversation I had during a 1:1 with Forbes' VP of Product Design. At one point, he used the word “interpolation” to describe design patterns that carry across <span class="see-more-end">industries....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></span></p>
+            <p class="thought-preview">This thought came from a conversation I had during a 1:1 with Forbes' former VP of Product Design. At one point, he used the word “interpolation” to describe design patterns that carry across <span class="see-more-end">industries....<button type="button" class="see-more-btn" onclick="event.stopPropagation();openThoughtModal(this)">see more</button></span></p>
           </div>
           <div class="thought-card-media">
             <img src="https://media.giphy.com/media/L3ERvA6jWCd0qO4NdX/giphy_s.gif" alt="Leonardo DiCaprio pointing at TV meme">
           </div>
           <div class="thought-body-truncated" hidden>
             <p></p>
-            <p class="lead-paragraph">This thought came from a conversation I had during a 1:1 with Forbes' VP of Product Design.</p>  <p>At one point, he used the word “<i>interpolation</i>” to describe design patterns that carry across industries.</p> <br><p class="lead-paragraph">My first reaction was, 
+            <p class="lead-paragraph">This thought came from a conversation I had during a 1:1 with Forbes' former <a href="https://richardsancho.com/" target="_blank" rel="noopener" style="color: #5b4b34; text-decoration: underline;">VP of Product Design</a>.</p>  <p>At one point, he used the word “<i>interpolation</i>” to describe design patterns that carry across industries.</p> <br><p class="lead-paragraph">My first reaction was, 
                 “Wait...interpolation like music?!” </p> <br> 
                 <p> The parallel clicked instantly; I understood exactly what he meant.
              </p> <br> 
@@ -670,6 +667,9 @@
       if (!id) return;
       const card = document.getElementById(id);
       if (!card || !card.classList.contains('thought-card')) return;
+      // The browser focuses the linked card, which would show the keyboard outline around it
+      card.classList.add('opened-from-link');
+      card.addEventListener('blur', () => card.classList.remove('opened-from-link'), { once: true });
       openThoughtModal(card.querySelector('.see-more-btn'));
     }
     
