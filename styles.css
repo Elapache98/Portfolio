@@ -15246,6 +15246,7 @@ body.article-page.case-study-enter {
   border-radius: 50%;
   background: transparent;
   box-shadow: none;
+  transform: none; /* the icons stay still on hover, unlike other .sec-btn buttons */
 }
 
 .last-row.has-footer-forest .social-row .sec-btn:hover {
