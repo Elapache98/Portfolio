@@ -13846,6 +13846,19 @@ html {
   margin: 8px auto 24px !important;
 }
 
+/* Empty while a thought with tweets is open; its padding would leave a gap under the title */
+#modalBody:empty {
+  display: none;
+}
+
+/* Waiting in the closed drawer with its tweets already loaded (see tweetBodies in thoughts.html) */
+.thought-modal-content .thought-body-full.is-parked {
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 .thought-body-full img.thought-zoomable {
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -15245,32 +15258,19 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn {
-  position: relative;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid rgba(148, 123, 87, 0.22);
+  border: 1px solid transparent; /* coloured on hover, so nothing shifts */
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(91, 75, 52, 0.12);
-  transform: none;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s;
+  background: transparent;
+  box-shadow: none;
+  transform: none; /* the icons stay still on hover, unlike other .sec-btn buttons */
 }
 
-/* Only with a real pointer: on touch screens the hover would stick after a tap */
-@media (hover: hover) and (pointer: fine) {
-  .last-row.has-footer-forest .social-row .sec-btn:hover {
-    border-color: #d0bc92;
-    box-shadow: 0 6px 12px rgba(91, 75, 52, 0.22);
-    transform: translateY(-3px);
-  }
-
-  /* Keeps the hover area under the lifted icon, so it doesn't flicker at the bottom edge */
-  .last-row.has-footer-forest .social-row .sec-btn:hover::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 -5px;
-  }
+.last-row.has-footer-forest .social-row .sec-btn:hover {
+  background: #ffffff;
+  border-color: #d0bc92;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn:focus-visible {
@@ -15278,8 +15278,8 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg path {
@@ -15288,8 +15288,8 @@ body.article-page.case-study-enter {
 
 /* The envelope has empty space drawn around it and a faded lower half, so it's enlarged and made solid to match the others */
 .last-row.has-footer-forest .social-row #mailBtn svg {
-  width: 14.5px;
-  height: 14.5px;
+  width: 17px;
+  height: 17px;
 }
 
 .last-row.has-footer-forest .social-row #mailBtn svg path {
