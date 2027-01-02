@@ -15265,12 +15265,22 @@ body.article-page.case-study-enter {
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg {
-  width: 12.5px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
 }
 
 .last-row.has-footer-forest .social-row .sec-btn svg path {
   fill: #5b4b34;
+}
+
+/* The envelope has empty space drawn around it and a faded lower half, so it's enlarged and made solid to match the others */
+.last-row.has-footer-forest .social-row #mailBtn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.last-row.has-footer-forest .social-row #mailBtn svg path {
+  opacity: 1;
 }
 
 .last-row > .footer-forest {
